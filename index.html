@@ -516,8 +516,16 @@ users: alice / alice123 · bob / bob123 · admin / admin123</pre>
           <h2 class="sec-title">Projects: live and running</h2>
           <a class="more mono" href="https://github.com/iamsrkg" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>github.com/iamsrkg →</a>
         </div>
-        <p class="section-lede">Things I've built or rebuilt, all public. Each one builds, passes its tests and runs, so open the live version first, then read the code.</p>
+        <p class="section-lede">Things I've built or rebuilt. Each one runs, so open the live version first; where the code is public, read it next.</p>
         <div class="cards">
+          <article class="card" id="proj-jodoyatra">
+            <p class="card-kicker mono">Live product · TypeScript · Next.js · Fastify · India</p>
+            <h3><a href="https://jodoyatra.in" target="_blank" rel="noopener">JodoYatra</a></h3>
+            <p>A train and bus journey planner for all of India, for people in small towns with no station of their own, or with no confirmed seat. When there is no direct train it finds other ways: a bus to a bigger station, a change at a junction, a nearby station with more trains, or train plus bus, direct or with one or two changes. The routing engine is Fastify and TypeScript with the timetable in memory and a RAPTOR-style search on a worker pool; every leg is labelled scheduled, estimated or live, and each change keeps a safe buffer, so an estimate is never shown as confirmed. The web app is Next.js with server rendering and a PWA, in 38 Indian languages, built for cheap Android phones on slow networks. A public read-only API has keys and quotas, partner links go only through allow-listed redirects, and every release goes through a pre-production stage first. Free, no login.</p>
+            <p class="tags"><span>TypeScript</span><span>Next.js</span><span>Fastify</span><span>RAPTOR routing</span><span>PostgreSQL</span><span>PWA</span><span>38 languages</span><span>Docker</span><span>Caddy</span><span>Cloudflare</span></p>
+            <p class="card-links"><a class="live" href="https://jodoyatra.in" target="_blank" rel="noopener">Open jodoyatra.in ↗</a></p>
+            <p class="run-note">The code is private; the product is live and free to use.</p>
+          </article>
           <article class="card" id="proj-opsflow">
             <p class="card-kicker mono">Backend · Java 17 · Spring Boot 3.3 · Kafka · my latest</p>
             <h3><a href="https://github.com/iamsrkg/opsflow-ai" target="_blank" rel="noopener">OpsFlow AI</a></h3>
