@@ -16,12 +16,12 @@
     hello.className = 'thai-hello';
     const inBangkok = new Date() >= new Date('2026-12-01T00:00:00+07:00');
     hello.innerHTML = '<b lang="th">สวัสดีครับ</b> Hello to Thailand. '
-      + "I'm a Thai citizen with family in Thailand, and I'm in Bangkok from December 2026, for the long term. "
+      + "I'm a Thai citizen with family in Thailand, and I live and work in Bangkok, for the long term. "
       + "I need no visa, work permit or sponsorship. "
       + (inBangkok
         ? "I can meet in person in Bangkok, and I can start right away. "
         : "Until then I'm only 1.5 hours behind you, so interviews in your working day are easy. ")
-      + "If your team is hiring Java backend engineers in Thailand, I'd be glad to talk.";
+      + "If your team is hiring backend engineers (Java, Spring Boot, Node.js) in Thailand, I'd be glad to talk.";
     lede.after(hello);
   }
   const country = document.querySelector('#resume-form select[name="country"]');
