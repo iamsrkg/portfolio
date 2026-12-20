@@ -2,11 +2,12 @@
 
 My portfolio: **https://iamsrkg.github.io/portfolio/** (https://iamsrkg.github.io redirects here).
 
-It follows one request through a backend (edge, rate limiter, auth, service, database, queue) and shows where I've built each part at work. Then there's a live API you can try to break, my public projects, and what I did at each job.
+It opens with JodoYatra, my flagship live product, then follows one request through a backend (edge, rate limiter, auth, service, database, queue) and shows where I've built each part at work. Then there's a live API you can try to break, my public projects, and what I did at each job.
 
 Everything is plain HTML, CSS and JavaScript, written by hand, with no framework and no build step.
 
-- `index.html`, `styles.css`: the page
+- `index.html`, `styles.css`: the page (one colour system for dark and light, self-hosted variable fonts, motion only when the visitor allows it)
+- `img/`: real screenshots of the live projects (JodoYatra, the OpsFlow AI dashboard, Face Gate, Tic-Tac-Toe) as WebP, plus the touch icon
 - `journey.js`: the request's progress bar and the small demo at each stop
 - `playground.js`: the live API, a browser port of my [task-management-api](https://github.com/iamsrkg/task-management-api) with real HMAC-signed JWTs and PBKDF2 passwords (Web Crypto)
 - `work.js`: the demos in the work section, the phone menu and the folding stops
