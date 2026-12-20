@@ -867,3 +867,67 @@ main, .footer { position: relative; z-index: 1; }
 #brief, #proj-jodoyatra, #journey, #lab, #github, #work, #notes, #about, .response-section { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
 .card-links a { padding-block: 4px; }
 @media print { * { content-visibility: visible !important; } .fab-stack, .mesh, .mesh-hud, .nav, .hud { display: none !important; } }
+
+/* ================================================================
+   Case studies (Dec 2026 review): diagram, trade-offs, code links,
+   and skills listed with their proof
+   ================================================================ */
+.arch.still .e { animation: none; }
+.cs-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-bottom: 26px; }
+.cs-head .sec-title { margin: 0; }
+.cs-head .sec-title a { text-decoration: none; }
+.cs-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.shot.shot-framed { margin: 0; border: 1px solid var(--border-2); border-radius: 14px; box-shadow: var(--shadow-lg); position: relative; }
+.shot-cap { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; font-size: 11.5px; color: #e6edf3; background: rgba(7, 8, 11, .78); border-radius: 999px; }
+.shot-framed:hover .shot-cap { color: #3ddc97; }
+.cs-deep { margin-top: clamp(40px, 5vw, 56px); display: grid; gap: clamp(28px, 4vw, 40px); }
+.cs-diagram svg { min-width: 640px; }
+.cs-diagram figcaption { font-size: 13.5px; }
+.cs-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.cs-h { margin: 0 0 14px; font: 600 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.cs-cols > div > .cs-h:not(:first-child), .cs-cols .pbr + .cs-h { margin-top: 28px; }
+.tradeoffs, .nextlist, .codelinks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.tradeoffs li { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+.tradeoffs li b { display: block; margin-bottom: 2px; }
+.tradeoffs li span { display: block; margin-top: 6px; font-size: 14px; color: var(--text-3); }
+.nextlist li { position: relative; padding-left: 22px; font-size: 15px; color: var(--text-2); }
+.nextlist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.codelinks { gap: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.codelinks li { display: grid; gap: 2px; padding: 10px 14px; border-top: 1px solid var(--border); }
+.codelinks li:first-child { border-top: 0; }
+.codelinks a { font: 500 13px var(--mono); color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+.codelinks a:hover { text-decoration: underline; }
+.codelinks span { font-size: 13.5px; color: var(--text-2); }
+.cs-cols .codelinks + .cs-h { margin-top: 28px; }
+.cs-cols .runcmd { margin-top: 14px; }
+.cs-note { margin: 18px 0 0; font-size: 14px; color: var(--text-3); }
+.cs-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 4px 0 22px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.cs-stats > div { background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; }
+.cs-stats dt { font-size: 12.5px; line-height: 1.4; color: var(--text-2); }
+.cs-stats dd { margin: 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.cs-section .card-links { margin-top: 4px; }
+
+/* skills with evidence */
+.evidence { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: var(--shadow-sm); }
+.ev-row { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.7fr) minmax(0, .9fr); gap: 4px 24px; padding: 14px 20px; border-top: 1px solid var(--border); font-size: 15px; line-height: 1.55; }
+.ev-row:first-child { border-top: 0; }
+.ev-headrow { background: var(--bg-2); font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--text-3); padding-block: 10px; }
+.ev-row > span { color: var(--text-2); }
+.ev-row a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.ev-row a:hover { text-decoration: underline; }
+.ev-tag { font: 500 11.5px var(--mono); color: var(--text-3) !important; }
+.side-link { margin: 0; } .side-link a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+@media (max-width: 1000px) {
+  .cs-top, .cs-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .ev-headrow { display: none; }
+  .ev-row { grid-template-columns: 1fr; padding: 14px 16px; }
+  .cs-stats { grid-template-columns: 1fr; }
+  .cs-stats > div { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 12px; }
+  .cs-stats dd { min-width: 4.2em; }
+  .cs-diagram svg { min-width: 600px; }
+}
+#proj-opsflow, #proj-task-api, #skills { content-visibility: auto; contain-intrinsic-size: auto 1400px; }
+@media (max-width: 720px) { .cs-diagram .case-arch-cap::after { content: " · swipe sideways"; } }

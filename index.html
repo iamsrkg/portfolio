@@ -113,11 +113,10 @@
       </button>
       <nav aria-label="Primary" id="nav-menu">
         <ul class="nav-links">
-          <li><a href="#proj-jodoyatra">JodoYatra</a></li>
-          <li><a href="#journey">How I build</a></li>
-          <li><a href="#lab">Live API</a></li>
-          <li><a href="#github">Projects</a></li>
+          <li><a href="#proj-jodoyatra">Case studies</a></li>
+          <li><a href="#skills">Skills</a></li>
           <li><a href="#work">Experience</a></li>
+          <li><a href="#lab">Live API</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#hop-response">Contact</a></li>
         </ul>
@@ -138,17 +137,18 @@
           <p class="avail mono" data-from="2026-12-01"><span class="dot" aria-hidden="true"></span> <span class="avail-text">Open to work · in Bangkok · can join immediately</span></p>
           <h1 class="who"><span class="who-name">Sudheer Kumar Gupta</span> <span class="who-role"><b>Backend Engineer,</b> <span>Java 21 / Spring Boot / Kafka / AWS certified</span></span></h1>
           <ul class="hero-facts" aria-label="At a glance">
-            <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Bangkok, Thailand (UTC+7)</li>
+            <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Bangkok, Thailand (UTC+7) · or remote</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Thai citizen, no visa or work permit needed</li>
-            <li><svg aria-hidden="true"><use href="#i-spark"/></svg>Open to backend roles, Bangkok or remote</li>
+            <li><svg aria-hidden="true"><use href="#i-spark"/></svg>About 5 years at Accenture, 2+ writing Spring Boot</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Can start now, no notice period</li>
           </ul>
-          <p class="opening-lede">About five years at Accenture: two-plus of them writing <strong>Spring Boot</strong> microservices for a client platform serving 10,000+ concurrent users (client figure), then running a 40,000-user Microsoft 365 platform for a client, with Graph API automation on request. In my own products and public projects I use <strong>Java 21 and Spring Boot 4</strong>, Kafka, PostgreSQL, Redis and Docker, and <strong>Node.js and TypeScript</strong> for the rest. I own a service from design to deploy, and I can start now.</p>
+          <p class="opening-lede">I build backend services that stay correct when traffic jumps and parts fail. I wrote <strong>Spring Boot</strong> microservices in a team at Accenture for a client platform serving 10,000+ concurrent users (client figure). My public <strong>Java 21</strong> code shows a Kafka outbox, rate limiting and auth you can run. And I built <strong>JodoYatra</strong>, a live journey planner, end to end.</p>
           <div class="cta">
             <a class="btn btn-primary" href="#resume-form"><svg aria-hidden="true"><use href="#i-doc"/></svg>Request my CV</a>
-            <a class="btn btn-ghost" href="#proj-jodoyatra">See JodoYatra</a>
             <a class="btn btn-ghost" href="mailto:sudheerkgupta@outlook.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
+            <a class="btn btn-ghost" href="https://github.com/iamsrkg" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
           </div>
-          <a class="hero-follow mono" href="#journey"><span aria-hidden="true">↓</span> Or follow one request through a backend: <b>GET /hire/sudheer</b></a>
+          <a class="hero-follow mono" href="#proj-jodoyatra"><span aria-hidden="true">↓</span> 3 case studies: <b>JodoYatra · OpsFlow AI · task-management-api</b></a>
         </div>
         <figure class="hero-visual">
           <a class="device-stack" href="#proj-jodoyatra">
@@ -219,20 +219,22 @@
               <li><b>Role</b><span>Java backend, backend, full-stack or tech lead</span></li>
               <li><b>Where</b><span>Bangkok, Thailand, or remote</span></li>
               <li><b>When</b><span data-avail>Can join immediately, in Bangkok</span></li>
+              <li><b>Notice</b><span>None: I can start now</span></li>
               <li><b>Remote</b><span>Bangkok time (UTC+7), overlap with APAC and European mornings</span></li>
               <li><b>Visa</b><span>None needed: Thai citizen, no work permit needed</span></li>
+              <li><b>Languages</b><span>English (fluent), Hindi (native), Thai (basic, learning daily)</span></li>
             </ul>
             <p class="brief-links"><a href="#resume-form">Request my CV</a> <a href="mailto:sudheerkgupta@outlook.com">Email me</a></p>
           </div>
         </div>
-        <p class="brief-next">The rest of the page is the detail: my flagship product, one request followed through a backend, a live API you can try to break, the projects, and each job.</p>
+        <p class="brief-next">Below: three case studies with diagrams, trade-offs and code links, skills with proof, each job, and a live API you can try to break.</p>
       </div>
     </section>
 
     <!-- ============ FLAGSHIP: JODOYATRA ============ -->
     <section class="section flagship-section" id="proj-jodoyatra" aria-labelledby="jy-title">
       <div class="wrap">
-        <p class="eyebrow">Flagship · live product</p>
+        <p class="eyebrow">Case study 1 of 3 · flagship, live product</p>
         <div class="flagship">
           <div class="flagship-copy" data-reveal>
             <div class="flagship-title">
@@ -273,6 +275,561 @@
           <li data-reveal><svg aria-hidden="true"><use href="#i-globe"/></svg><h3>38 languages</h3><p>English and 37 Indian languages, server-rendered and installable, built for cheap Android phones on slow networks.</p></li>
           <li data-reveal><svg aria-hidden="true"><use href="#i-key"/></svg><h3>Public API, safe releases</h3><p>A read-only API with keys and quotas, partner links only through allow-listed redirects, and a pre-production stage before every release.</p></li>
         </ul>
+        <div class="cs-deep">
+          <figure class="arch still cs-diagram" data-reveal>
+            <p class="case-arch-cap mono">architecture · simplified, logical view</p>
+            <div class="arch-scroll">
+              <svg viewBox="0 0 900 330" role="img" aria-labelledby="jy-arch-title">
+                <title id="jy-arch-title">JodoYatra, simplified: phones and browsers reach Cloudflare, then Caddy. Caddy serves the Next.js web app (server-rendered, installable, 38 languages) and the public API. The Fastify API in TypeScript checks API keys and quotas and hands each search to a routing engine: the timetable is held in memory and a pool of worker threads runs RAPTOR-style searches. PostgreSQL holds the data, with migrations. Partner links leave only through an allow-listed redirect.</title>
+                <defs><marker id="arrJ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+                <path class="e hot" d="M140 80 H186" marker-end="url(#arrJ)"/>
+                <path class="e hot" d="M326 80 H366" marker-end="url(#arrJ)"/>
+                <path class="e hot" d="M486 70 H536" marker-end="url(#arrJ)"/>
+                <path class="e" d="M140 236 H186 V112" marker-end="url(#arrJ)"/>
+                <path class="e hot" d="M426 104 V176 H536" marker-end="url(#arrJ)"/>
+                <path class="e hot" d="M616 104 V150" marker-end="url(#arrJ)"/>
+                <path class="e hot" d="M736 200 H770" marker-end="url(#arrJ)"/>
+                <path class="e" d="M616 230 V266" marker-end="url(#arrJ)"/>
+                <path class="e back" d="M696 70 H770" marker-end="url(#arrJ)"/>
+                <text class="lbl" x="150" y="72">HTTPS</text>
+                <text class="lbl" x="432" y="146">/api</text>
+                <text class="lbl" x="624" y="132">search</text>
+                <text class="lbl" x="712" y="62">out</text>
+                <g class="n"><rect x="10" y="54" width="130" height="52" rx="10"/><text class="t" x="75" y="76">Phone / browser</text><text class="s" x="75" y="94">slow networks</text></g>
+                <g class="n"><rect x="10" y="210" width="130" height="52" rx="10"/><text class="t" x="75" y="232">API clients</text><text class="s" x="75" y="250">with an API key</text></g>
+                <g class="n"><rect x="186" y="54" width="140" height="56" rx="10"/><text class="t" x="256" y="78">Cloudflare</text><text class="s" x="256" y="96">CDN · TLS</text></g>
+                <g class="n"><rect x="366" y="54" width="120" height="50" rx="10"/><text class="t" x="426" y="76">Caddy</text><text class="s" x="426" y="93">reverse proxy</text></g>
+                <g class="n hot"><rect x="536" y="40" width="160" height="64" rx="10"/><text class="t" x="616" y="64">Next.js web</text><text class="s" x="616" y="82">SSR · PWA · 38 languages</text></g>
+                <g class="n hot"><rect x="536" y="150" width="200" height="80" rx="10"/><text class="t" x="636" y="174">Fastify API + engine</text><text class="s" x="636" y="192">keys · quotas · TypeScript</text><text class="s" x="636" y="210">timetable in memory</text><text class="s" x="636" y="224">RAPTOR on worker threads</text></g>
+                <g class="n"><rect x="556" y="266" width="120" height="48" rx="10"/><text class="t" x="616" y="288">PostgreSQL</text><text class="s" x="616" y="304">migrations</text></g>
+                <g class="n"><rect x="770" y="40" width="120" height="60" rx="10"/><text class="t" x="830" y="64">Partner link</text><text class="s" x="830" y="82">allow-listed redirect</text></g>
+                <g class="n"><rect x="770" y="160" width="120" height="76" rx="10"/><text class="t" x="830" y="184">Each leg</text><text class="s" x="830" y="204">scheduled /</text><text class="s" x="830" y="220">estimated / live</text></g>
+              </svg>
+            </div>
+            <figcaption>Simplified to the main parts. Every release goes through a pre-production copy first.</figcaption>
+          </figure>
+          <div class="cs-cols">
+            <div data-reveal>
+              <h3 class="cs-h">Trade-offs I made</h3>
+              <ul class="tradeoffs">
+                <li><b>Timetable in memory, not a database query per search.</b> Searches scan arrays with no database on the hot path. <span>Cost: memory, and the timetable has to be reloaded when the data changes.</span></li>
+                <li><b>RAPTOR-style rounds, not a general shortest-path search.</b> Each round is one more trip, so "at most one or two changes" is built in, and results trade arrival time against changes. <span>Cost: special-purpose code that I have to keep correct myself.</span></li>
+                <li><b>Searches on worker threads.</b> Routing is CPU work; on Node's single event loop one slow search would stall every request. <span>Cost: passing data between threads.</span></li>
+                <li><b>Honest labels and a buffer at each change.</b> An estimate is never shown as confirmed. <span>Cost: some fast-looking options are shown as risky or dropped.</span></li>
+              </ul>
+            </div>
+            <div data-reveal>
+              <h3 class="cs-h">What I'd do next</h3>
+              <ul class="nextlist">
+                <li>Load-test search with k6 and publish p95 latency, the way I did for OpsFlow AI.</li>
+                <li>Cache popular station pairs for a few minutes, and run more engine instances behind the API for traffic peaks.</li>
+                <li>Precompute transfers between nearby stops so each search does less work.</li>
+              </ul>
+              <p class="cs-note">The code is private, so I can't link it. I'm glad to walk through the engine, the labels and the release process in an interview.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CASE STUDY 2: OPSFLOW AI ============ -->
+    <section class="section cs-section" id="proj-opsflow" aria-labelledby="of-title">
+      <div class="wrap">
+        <p class="eyebrow">Case study 2 of 3 · public code you can run</p>
+        <div class="cs-head">
+          <h2 class="sec-title" id="of-title"><a href="https://github.com/iamsrkg/opsflow-ai" target="_blank" rel="noopener">OpsFlow AI</a></h2>
+          <p class="card-kicker mono">Java 17 · Spring Boot 3.3 · Kafka · PostgreSQL + pgvector · Redis · Kubernetes · Oct 2026</p>
+        </div>
+        <div class="cs-top">
+          <div data-reveal>
+            <dl class="pbr">
+              <dt>The problem</dt>
+              <dd>A support team fixes problems like "I was charged but my order still says pending". Each fix must be traceable, approved by a manager, and never applied twice, even when a service crashes halfway.</dd>
+              <dt>What I built</dt>
+              <dd>A workflow backend: each request moves through fixed states with optimistic locking. Every change goes to Kafka through a transactional outbox and is marked as sent only once the broker confirms it; the consumer handles each event once and moves unreadable messages to a dead-letter topic. Rate limiting runs on Redis before authentication. An AI step finds the closest runbook in pgvector and recommends an action, which a manager must approve; the models run locally, with no API key.</dd>
+              <dt>How I know it works</dt>
+              <dd>50 tests against real Kafka, PostgreSQL and Redis (Testcontainers). CI starts the whole stack in Docker and tests it from outside, and applies the Kubernetes manifests to a cluster, kills the backend and database pods, and checks both come back with the data.</dd>
+            </dl>
+            <dl class="cs-stats">
+              <div><dt>requests a second at p95 188 ms, one 4-CPU machine (k6)</dt><dd>~590</dd></div>
+              <div><dt>events published under load, each handled once</dt><dd>23,622</dd></div>
+              <div><dt>right action vs 10 of 16 for keyword rules</dt><dd>12 of 16</dd></div>
+            </dl>
+            <p class="card-links"><a class="live" href="https://codespaces.new/iamsrkg/opsflow-ai?quickstart=1" target="_blank" rel="noopener">Run the whole stack ↗</a> <a href="https://github.com/iamsrkg/opsflow-ai" target="_blank" rel="noopener">Code ↗</a> <a href="https://github.com/iamsrkg/opsflow-ai#load-test" target="_blank" rel="noopener">How the load test was measured ↗</a> <a href="opsflow/">Write-up →</a></p>
+          </div>
+          <a class="shot shot-framed" href="https://iamsrkg.github.io/opsflow-ai/" target="_blank" rel="noopener" data-reveal><img src="img/opsflow-640.webp" srcset="img/opsflow-640.webp 640w, img/opsflow-1200.webp 1200w" sizes="(max-width: 1000px) calc(100vw - 32px), 560px" width="1200" height="750" loading="lazy" decoding="async" alt="The OpsFlow AI dashboard preview on sample data: total requests, resolution rate, pending approvals, the outbox backlog waiting for Kafka, and a table of active requests such as a payment charged but still pending."><span class="shot-cap mono">Dashboard preview, sample data ↗</span></a>
+        </div>
+        <div class="cs-deep">
+          <figure class="arch still cs-diagram" data-reveal>
+            <p class="case-arch-cap mono">architecture</p>
+            <div class="arch-scroll">
+              <svg viewBox="0 0 900 320" role="img" aria-labelledby="of-arch-title">
+                <title id="of-arch-title">OpsFlow AI: the React dashboard calls the Spring Boot API. The API checks a Redis rate limit, then the JWT and role, then moves the request through a state machine with optimistic locking. The state change and an outbox row commit in one PostgreSQL transaction. A relay publishes outbox rows to Kafka and marks them sent after the broker acknowledges. An idempotent consumer handles each event once and sends unreadable messages to a dead-letter topic. A local model, using runbooks found in pgvector, recommends an action that a manager must approve.</title>
+                <defs><marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+                <path class="e hot" d="M130 70 H176" marker-end="url(#arrO)"/>
+                <path class="e" d="M286 120 V160" marker-end="url(#arrO)"/>
+                <path class="e hot" d="M396 70 H446" marker-end="url(#arrO)"/>
+                <path class="e hot" d="M606 70 H646" marker-end="url(#arrO)"/>
+                <path class="e hot" d="M716 104 V150" marker-end="url(#arrO)"/>
+                <path class="e hot" d="M716 210 V240" marker-end="url(#arrO)"/>
+                <path class="e back" d="M646 270 H606" marker-end="url(#arrO)"/>
+                <path class="e" d="M786 270 H820" marker-end="url(#arrO)"/>
+                <path class="e" d="M196 230 V124" marker-end="url(#arrO)"/>
+                <text class="lbl" x="296" y="146">check</text>
+                <text class="lbl" x="402" y="62">commit</text>
+                <text class="lbl" x="724" y="134">ack, then mark sent</text>
+                <text class="lbl" x="112" y="180">recommend</text>
+                <g class="n"><rect x="10" y="44" width="120" height="52" rx="10"/><text class="t" x="70" y="66">Dashboard</text><text class="s" x="70" y="84">React + TS</text></g>
+                <g class="n hot"><rect x="176" y="20" width="220" height="100" rx="10"/><text class="t" x="286" y="44">Spring Boot API</text><text class="s" x="286" y="64">1 rate limit, before auth</text><text class="s" x="286" y="82">2 JWT, five roles</text><text class="s" x="286" y="100">3 state machine, @Version</text></g>
+                <g class="n"><rect x="226" y="160" width="120" height="46" rx="10"/><text class="t" x="286" y="181">Redis</text><text class="s" x="286" y="197">token bucket · Lua</text></g>
+                <g class="n hot"><rect x="446" y="40" width="160" height="80" rx="10"/><text class="t" x="526" y="64">PostgreSQL</text><text class="s" x="526" y="82">state + outbox row</text><text class="s" x="526" y="100">pgvector runbooks</text></g>
+                <g class="n hot"><rect x="646" y="44" width="140" height="60" rx="10"/><text class="t" x="716" y="68">Outbox relay</text><text class="s" x="716" y="86">publishes unsent rows</text></g>
+                <g class="n hot"><rect x="656" y="150" width="120" height="60" rx="10"/><text class="t" x="716" y="174">Kafka</text><text class="s" x="716" y="192">events</text></g>
+                <g class="n hot"><rect x="646" y="240" width="140" height="60" rx="10"/><text class="t" x="716" y="264">Consumer</text><text class="s" x="716" y="282">idempotent</text></g>
+                <g class="n"><rect x="820" y="244" width="70" height="52" rx="10"/><text class="t" x="855" y="266">DLT</text><text class="s" x="855" y="284">bad msgs</text></g>
+                <g class="n"><rect x="446" y="240" width="160" height="60" rx="10"/><text class="t" x="526" y="264">processed_events</text><text class="s" x="526" y="282">unique event ID</text></g>
+                <g class="n"><rect x="106" y="230" width="190" height="60" rx="10"/><text class="t" x="201" y="254">Local models (Ollama)</text><text class="s" x="201" y="272">a manager approves</text></g>
+              </svg>
+            </div>
+          </figure>
+          <div class="cs-cols">
+            <div data-reveal>
+              <h3 class="cs-h">Trade-offs I made</h3>
+              <ul class="tradeoffs">
+                <li><b>A transactional outbox, not publishing to Kafka inside the request.</b> The state change and its event commit together, so a crash can't lose an event. <span>Cost: delivery is at-least-once, so the consumer has to be idempotent, and events leave a moment later.</span></li>
+                <li><b>Optimistic locking, not row locks.</b> No lock is held while a person reads a request. <span>Cost: a conflicting save gets a 409 and has to retry.</span></li>
+                <li><b>Rate limit before authentication.</b> A flood is rejected before the deliberately slow password check. <span>Cost: people behind one shared address share a limit.</span></li>
+                <li><b>Local models, and the AI can only recommend.</b> No API key, data stays on the machine, and which actions need a manager is decided in code, never by the model. <span>Cost: smaller models; 12 of 16 right is why approval stays mandatory.</span></li>
+              </ul>
+            </div>
+            <div data-reveal>
+              <h3 class="cs-h">Read the code</h3>
+              <ul class="codelinks">
+                <li><a href="https://github.com/iamsrkg/opsflow-ai/blob/main/backend/src/main/java/com/opsflow/outbox/OutboxPublisher.java" target="_blank" rel="noopener">outbox/OutboxPublisher.java</a><span>publish, wait for the broker's ack, then mark sent</span></li>
+                <li><a href="https://github.com/iamsrkg/opsflow-ai/blob/main/backend/src/main/java/com/opsflow/events/IdempotentConsumerService.java" target="_blank" rel="noopener">events/IdempotentConsumerService.java</a><span>a duplicate event is a no-op</span></li>
+                <li><a href="https://github.com/iamsrkg/opsflow-ai/blob/main/backend/src/main/java/com/opsflow/workflow/WorkflowStateMachine.java" target="_blank" rel="noopener">workflow/WorkflowStateMachine.java</a><span>only legal transitions</span></li>
+                <li><a href="https://github.com/iamsrkg/opsflow-ai/blob/main/backend/src/main/java/com/opsflow/ratelimit/RedisRateLimiter.java" target="_blank" rel="noopener">ratelimit/RedisRateLimiter.java</a><span>increment and expiry in one Lua script</span></li>
+                <li><a href="https://github.com/iamsrkg/opsflow-ai/blob/main/backend/src/main/java/com/opsflow/ai/ActionPolicy.java" target="_blank" rel="noopener">ai/ActionPolicy.java</a><span>which actions need a manager, decided in code</span></li>
+                <li><a href="https://github.com/iamsrkg/opsflow-ai/blob/main/load-tests/k6-load.js" target="_blank" rel="noopener">load-tests/k6-load.js</a><span>the load test behind the numbers</span></li>
+                <li><a href="https://github.com/iamsrkg/opsflow-ai/tree/main/k8s" target="_blank" rel="noopener">k8s/</a><span>the manifests CI applies, then kills pods</span></li>
+              </ul>
+              <h3 class="cs-h">What I'd do next</h3>
+              <ul class="nextlist">
+                <li>Grow the AI evaluation past 16 requests before trusting the recommendations more.</li>
+                <li>Carry one request ID from the API through the outbox and Kafka to the consumer's logs.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CASE STUDY 3: TASK-MANAGEMENT-API ============ -->
+    <section class="section cs-section" id="proj-task-api" aria-labelledby="ta-title">
+      <div class="wrap">
+        <p class="eyebrow">Case study 3 of 3 · a backend API, line by line</p>
+        <div class="cs-head">
+          <h2 class="sec-title" id="ta-title"><a href="https://github.com/iamsrkg/task-management-api" target="_blank" rel="noopener">task-management-api</a></h2>
+          <p class="card-kicker mono">Java 21 · Spring Boot 4 · Spring Security 7 · JPA · PostgreSQL · Flyway · Redis</p>
+        </div>
+        <div class="cs-cols">
+          <div data-reveal>
+            <dl class="pbr">
+              <dt>The problem</dt>
+              <dd>A multi-tenant API where one customer must never see another's data, two people can edit the same record, and a noisy client cannot take the service down.</dd>
+              <dt>What I built</dt>
+              <dd>JWT auth with roles and refresh tokens that rotate, per-tenant queries (someone else's task is a 404), optimistic locking (409), a token-bucket rate limiter whose buckets can live in Redis so several instances share one limit (429 with Retry-After), Flyway migrations, request IDs and one error format.</dd>
+              <dt>How I know it works</dt>
+              <dd>CI runs 26 tests, then starts the service with real PostgreSQL and Redis and checks the migrations, the refresh flow and the rate limit. The <a href="#lab">Live API</a> on this page is a browser port of it you can attack.</dd>
+            </dl>
+            <h3 class="cs-h">Trade-offs I made</h3>
+            <ul class="tradeoffs">
+              <li><b>404, not 403, for another tenant's record.</b> The tenant is in the query, so there is no code path that can leak that the record exists. <span>Cost: support can't tell "missing" from "not yours" from the status code alone.</span></li>
+              <li><b>A rate-limit store behind an interface.</b> In memory for one instance, Redis when there are several. <span>Cost: one extra network call per request with Redis.</span></li>
+            </ul>
+            <p class="card-links"><a class="live" href="https://codespaces.new/iamsrkg/task-management-api?quickstart=1" target="_blank" rel="noopener">Run the real API ↗</a> <a href="#lab">Try the browser demo ↓</a> <a href="https://github.com/iamsrkg/task-management-api" target="_blank" rel="noopener">Code ↗</a></p>
+          </div>
+          <div data-reveal>
+            <h3 class="cs-h">Read the code</h3>
+            <ul class="codelinks">
+              <li><a href="https://github.com/iamsrkg/task-management-api/blob/main/src/main/java/com/example/taskmanagement/repository/TaskRepository.java" target="_blank" rel="noopener">repository/TaskRepository.java</a><span>findVisibleById: the tenant is part of the query</span></li>
+              <li><a href="https://github.com/iamsrkg/task-management-api/blob/main/src/main/java/com/example/taskmanagement/entity/Task.java" target="_blank" rel="noopener">entity/Task.java</a><span>@Version: two saves at once, the second gets a 409</span></li>
+              <li><a href="https://github.com/iamsrkg/task-management-api/blob/main/src/main/java/com/example/taskmanagement/service/RefreshTokenService.java" target="_blank" rel="noopener">service/RefreshTokenService.java</a><span>rotation; a reused token revokes them all</span></li>
+              <li><a href="https://github.com/iamsrkg/task-management-api/blob/main/src/main/java/com/example/taskmanagement/security/RateLimitFilter.java" target="_blank" rel="noopener">security/RateLimitFilter.java</a><span>429 with Retry-After</span></li>
+              <li><a href="https://github.com/iamsrkg/task-management-api/blob/main/src/main/java/com/example/taskmanagement/security/RedisRateLimitStore.java" target="_blank" rel="noopener">security/RedisRateLimitStore.java</a><span>one limit shared by every instance</span></li>
+              <li><a href="https://github.com/iamsrkg/task-management-api/blob/main/src/main/java/com/example/taskmanagement/security/RequestIdFilter.java" target="_blank" rel="noopener">security/RequestIdFilter.java</a><span>an ID on every request and log line</span></li>
+              <li><a href="https://github.com/iamsrkg/task-management-api/blob/main/src/main/java/com/example/taskmanagement/exception/GlobalExceptionHandler.java" target="_blank" rel="noopener">exception/GlobalExceptionHandler.java</a><span>one error format</span></li>
+              <li><a href="https://github.com/iamsrkg/task-management-api/blob/main/src/main/resources/db/migration/V1__schema.sql" target="_blank" rel="noopener">db/migration/V1__schema.sql</a><span>the schema, by Flyway</span></li>
+              <li><a href="https://github.com/iamsrkg/task-management-api/blob/main/src/test/java/com/example/taskmanagement/ApiIntegrationTests.java" target="_blank" rel="noopener">ApiIntegrationTests.java</a><span>the API tested end to end</span></li>
+              <li><a href="https://github.com/iamsrkg/task-management-api/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener">.github/workflows/ci.yml</a><span>what CI runs</span></li>
+            </ul>
+            <div class="runcmd"><span class="runcmd-cap mono">or on your machine, with Docker</span><code class="mono">git clone https://github.com/iamsrkg/task-management-api && cd task-management-api && docker compose up --build</code><button type="button" class="runcmd-copy mono" data-copy="git clone https://github.com/iamsrkg/task-management-api && cd task-management-api && docker compose up --build">copy</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS, BY EVIDENCE ============ -->
+    <section class="section" id="skills" aria-labelledby="sk-title">
+      <div class="wrap">
+        <p class="eyebrow">Skills</p>
+        <h2 class="sec-title" id="sk-title">Skills, with the proof next to each</h2>
+        <p class="section-lede">Each skill points to where I used it: public code you can read, a live product, or the job where I did it. Where my experience is thin, it says so.</p>
+        <div class="evidence" role="table" aria-label="Skills and where they are proven">
+          <div class="ev-row ev-headrow" role="row"><span role="columnheader">Skill</span><span role="columnheader">Where I used it</span><span role="columnheader">Proof</span></div>
+          <div class="ev-row" role="row"><b role="rowheader">Java 21, Spring Boot 4, Spring Security</b><span role="cell">A multi-tenant API with JWT, refresh rotation, optimistic locking and rate limiting; 26 tests in CI.</span><span role="cell"><a href="#proj-task-api">task-management-api</a> · <span class="ev-tag">public code</span></span></div>
+          <div class="ev-row" role="row"><b role="rowheader">Spring Boot microservices in production</b><span role="cell">Written in a team at Accenture, 2021 – 24, for a client platform serving 10,000+ concurrent users (client figure); the platform team ran Azure AKS.</span><span role="cell"><a href="#case-spring">Accenture</a> · <span class="ev-tag">employment</span></span></div>
+          <div class="ev-row" role="row"><b role="rowheader">Kafka, outbox, idempotent consumers</b><span role="cell">Transactional outbox, ack before "sent", dead-letter topic; 23,622 events under load, each handled once.</span><span role="cell"><a href="#proj-opsflow">OpsFlow AI</a> · <span class="ev-tag">public code</span></span></div>
+          <div class="ev-row" role="row"><b role="rowheader">PostgreSQL</b><span role="cell">Flyway migrations, optimistic locking, pgvector with an HNSW index; query and index tuning on slow endpoints at Accenture.</span><span role="cell"><a href="#proj-opsflow">OpsFlow AI</a>, <a href="#proj-task-api">task-api</a>, <a href="#case-spring">Accenture</a></span></div>
+          <div class="ev-row" role="row"><b role="rowheader">Redis</b><span role="cell">Rate limiting with one Lua script; a shared limit store; caching hot reads at Accenture.</span><span role="cell"><a href="https://github.com/iamsrkg/opsflow-ai/blob/main/backend/src/main/java/com/opsflow/ratelimit/RedisRateLimiter.java" target="_blank" rel="noopener">RedisRateLimiter.java ↗</a></span></div>
+          <div class="ev-row" role="row"><b role="rowheader">Testing and load testing</b><span role="cell">Testcontainers on real Kafka, PostgreSQL and Redis (50 tests); k6: about 590 requests a second at p95 188 ms.</span><span role="cell"><a href="https://github.com/iamsrkg/opsflow-ai#load-test" target="_blank" rel="noopener">OpsFlow AI load test ↗</a></span></div>
+          <div class="ev-row" role="row"><b role="rowheader">Docker, Kubernetes, CI</b><span role="cell">Multi-stage images; manifests that CI applies to a cluster, then kills pods and checks the data survives.</span><span role="cell"><a href="https://github.com/iamsrkg/opsflow-ai/tree/main/k8s" target="_blank" rel="noopener">k8s/ ↗</a> · <span class="ev-tag">public code</span></span></div>
+          <div class="ev-row" role="row"><b role="rowheader">AWS</b><span role="cell">Certified Solutions Architect – Associate (valid to Feb 2028). In production I have used S3, for document uploads at Accenture; the rest is design knowledge.</span><span role="cell"><a href="https://www.credly.com/badges/1f077cc8-f8b9-416f-b686-b8c0348d51e6/public_url" target="_blank" rel="noopener">Credly ↗</a></span></div>
+          <div class="ev-row" role="row"><b role="rowheader">Node.js, TypeScript</b><span role="cell">JodoYatra's Fastify API and routing engine and its Next.js web app; a NestJS platform I rebuilt as the sole engineer.</span><span role="cell"><a href="#proj-jodoyatra">JodoYatra</a> · <span class="ev-tag">live</span>, <a href="#case-freelance">freelance</a></span></div>
+          <div class="ev-row" role="row"><b role="rowheader">APIs at enterprise scale</b><span role="cell">PowerShell 7 on the Microsoft Graph API (app-only auth, paging, throttling-aware retries, batching) across 40,000+ users, written on client request.</span><span role="cell"><a href="#case-m365">Accenture</a> · <span class="ev-tag">employment</span></span></div>
+        </div>
+        <p class="cs-note">I use Claude Code every day, but I read and test everything before it ships.</p>
+      </div>
+    </section>
+
+    <!-- ============ THE WORK, JOB BY JOB ============ -->
+    <section id="work" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Experience</p>
+        <h2 class="sec-title">What I built at work, and how</h2>
+        <p class="section-lede">The same story, job by job: what the problem was, what I built and what changed. I can't share client code, so each job has a small simulation you can click, and a short sketch of the pattern I used.</p>
+        <div class="cases">
+
+          <article class="case case-solo" id="case-stealth" data-reveal>
+            <div>
+              <p class="case-meta mono">Nov 2026 – now · own products, in stealth</p>
+              <h3>Building early-stage products of my own</h3>
+              <p class="org">Sole engineer, end to end · Bangkok</p>
+              <dl>
+                <dt>What I'm building with</dt>
+                <dd><ul>
+                  <li><b>Backend:</b> Java 21 and Spring Boot 4 on PostgreSQL.</li>
+                  <li><b>Frontend:</b> Next.js, deployed on Cloudflare.</li>
+                  <li><b>Many languages,</b> including right-to-left ones.</li>
+                  <li><b>Releases:</b> every change goes to a pre-production stage and through release checks before it goes live.</li>
+                </ul></dd>
+              </dl>
+              <p class="note">These products are still in stealth, so I can't name or link them yet. I'm happy to talk through the engineering in an interview.</p>
+            </div>
+          </article>
+
+          <article class="case" id="case-m365" data-reveal>
+            <div>
+              <p class="case-meta mono">Mar 2024 – Oct 2026 · Accenture</p>
+              <h3>Enterprise Microsoft 365: running it, releasing safely, automating on request</h3>
+              <p class="org">Infra Managed Service Analyst · Accenture, Bengaluru</p>
+              <dl>
+                <dt>The problem</dt>
+                <dd>An enterprise Microsoft 365 environment with 40,000+ users and around 100,000 sites. It had to stay healthy, new features had to go live without security surprises, and a lot of admin work was done by hand, one portal at a time.</dd>
+                <dt>What I did</dt>
+                <dd><ul>
+                  <li><b>Ran the platform:</b> maintenance and configuration across SharePoint, Teams, OneDrive and Power Platform, plus L2/L3 tickets when they came in.</li>
+                  <li><b>Release decisions:</b> decided with the client which new features went live, tested each one with business stakeholders (UAT) and planned the rollout with the security team and other owners (access, data exposure).</li>
+                  <li><b>Automation on request:</b> admin workflows in <b>PowerShell 7</b> on the <b>Microsoft Graph API</b> for provisioning, governance and reporting, written when the client asked for them.</li>
+                  <li><b>PnP PowerShell</b> automation for tenant-wide governance checks.</li>
+                  <li><b>Governance reports and dashboards</b> so the platform team could see compliance and usage across all 40,000+ users.</li>
+                  <li><b>Mentoring:</b> I helped junior team members with automation.</li>
+                </ul></dd>
+                <dt>What changed</dt>
+                <dd class="result"><b>75% less manual effort</b><b>40,000+ users</b><b>~100,000 sites</b></dd>
+              </dl>
+            </div>
+            <div class="example">
+              <div class="widget" data-widget="graph">
+                <p class="w-cap mono">try it · a tenant-wide governance run over a paged API (simulation)</p>
+                <div class="w-row">
+                  <button type="button" class="w-btn" data-act="run">Find ownerless Teams</button>
+                  <button type="button" class="w-btn ghost" data-act="csv" hidden>Download the report (CSV)</button>
+                </div>
+                <pre class="w-out mono" aria-live="polite">230 Teams in this pretend tenant. The API returns 100 per page.</pre>
+              </div>
+              <details class="peek"><summary>See the pattern in code</summary>
+<div class="terminal slim">
+                <div class="term-bar"><span></span><span></span><span></span><em class="mono">example · a governance report over Graph</em></div>
+<pre class="mono"><code><span class="c-m"># Find every Team with no owner. Graph pages its results, so follow nextLink.</span>
+$uri = <span class="c-s">'https://graph.microsoft.com/v1.0/groups?$select=id,displayName' +
+       '&amp;$filter=resourceProvisioningOptions/Any(x:x eq ''Team'')'</span>
+$report = <span class="c-k">do</span> {
+  $page = <span class="c-p">Invoke-MgGraphRequest</span> -Uri $uri
+  <span class="c-k">foreach</span> ($g <span class="c-k">in</span> $page.value) {
+    $owners = <span class="c-p">Invoke-MgGraphRequest</span> -Uri <span class="c-s">"https://graph.microsoft.com/v1.0/groups/$($g.id)/owners"</span>
+    <span class="c-k">if</span> (-not $owners.value) { [pscustomobject]@{ Team = $g.displayName; Id = $g.id } }
+  }
+  $uri = $page.<span class="c-s">'@odata.nextLink'</span>
+} <span class="c-k">while</span> ($uri)
+
+$report | <span class="c-p">Export-Csv</span> ownerless-teams.csv -NoTypeInformation</code></pre>
+              </div>
+              </details>
+              <p class="note">It's still backend work: an API contract, paging, auth scopes and handling failures. The API just happens to be Microsoft's.</p>
+            </div>
+          </article>
+
+          <article class="case" id="case-freelance" data-reveal>
+            <div>
+              <p class="case-meta mono">2025 – 26 · freelance, sole engineer</p>
+              <h3>An internal client management platform</h3>
+              <p class="org">Backend Engineer · a chartered accountancy firm (freelance)</p>
+              <dl>
+                <dt>The problem</dt>
+                <dd>The firm managed its clients and internal work by hand. They wanted one secure internal platform for it. An early version existed; I rebuilt the product as the sole engineer from December 2025.</dd>
+                <dt>What I built</dt>
+                <dd><ul>
+                  <li><b>Architecture:</b> Node.js, NestJS and TypeScript in a hybrid service-oriented design, with <b>authentication split out from the core business services</b>.</li>
+                  <li><b>Security:</b> JWT, RBAC, rate limiting, IP throttling and audit logging.</li>
+                  <li><b>Content:</b> a headless CMS with <b>Type-2 audit versioning</b> (every edit is a new row, nothing is overwritten) and automatic SEO metadata.</li>
+                  <li><b>Data:</b> MySQL 8 with TypeORM and indexes on the hot queries.</li>
+                  <li><b>Delivery:</b> Docker Compose in production, with the backend, the auth service and the frontend in separate containers behind Nginx, built with multi-stage Dockerfiles.</li>
+                  <li><b>AI:</b> I used Claude Code to move faster, and every change went through tests and review.</li>
+                </ul></dd>
+                <dt>What changed</dt>
+                <dd class="result"><b>auth in its own service</b><b>full version history</b><b>deploys 20 → 3 min</b></dd>
+              </dl>
+            </div>
+            <div class="example">
+              <div class="widget" data-widget="type2">
+                <p class="w-cap mono">try it · a CMS page with Type-2 versioning (simulation)</p>
+                <label class="sr-only" for="t2-body">Page text</label>
+                <textarea id="t2-body" class="w-input mono" rows="2" spellcheck="false"></textarea>
+                <div class="w-row">
+                  <label class="w-toggle">edit as <select class="w-select mono"><option>partner</option><option>staff</option><option>client</option></select></label>
+                  <button type="button" class="w-btn" data-act="save">Save a new version</button>
+                </div>
+                <div class="t2-wrap"><table class="t2 mono"><thead><tr><th>ver</th><th>body</th><th>by</th><th>valid_from</th><th>valid_to</th></tr></thead><tbody></tbody></table></div>
+                <label class="w-toggle">time travel <input type="range" min="0" max="1" value="1"></label>
+                <pre class="w-out mono asof-out"></pre>
+              </div>
+              <details class="peek"><summary>See the pattern in code</summary>
+<div class="terminal slim">
+                <div class="term-bar"><span></span><span></span><span></span><em class="mono">example · Type-2 versioning in SQL</em></div>
+<pre class="mono"><code><span class="c-m">-- An edit never overwrites: it closes the current row and adds a new one.</span>
+<span class="c-k">UPDATE</span> page_versions
+   <span class="c-k">SET</span> valid_to = now(), is_current = <span class="c-v">false</span>
+ <span class="c-k">WHERE</span> page_id = $1 <span class="c-k">AND</span> is_current;
+
+<span class="c-k">INSERT INTO</span> page_versions (page_id, body, edited_by, valid_from, is_current)
+<span class="c-k">VALUES</span> ($1, $2, $3, now(), <span class="c-v">true</span>);
+
+<span class="c-m">-- "What did this page say on 1 Feb, and who changed it?"
+-- is now a query, not a backup restore.</span>
+<span class="c-k">SELECT</span> body, edited_by <span class="c-k">FROM</span> page_versions
+ <span class="c-k">WHERE</span> page_id = $1
+   <span class="c-k">AND</span> valid_from &lt;= <span class="c-s">'2026-02-01'</span>
+   <span class="c-k">AND</span> (valid_to <span class="c-k">IS NULL OR</span> valid_to &gt; <span class="c-s">'2026-02-01'</span>);</code></pre>
+              </div>
+              </details>
+              <details class="peek"><summary>See the pattern in code</summary>
+<div class="terminal slim">
+                <div class="term-bar"><span></span><span></span><span></span><em class="mono">example · auth as its own module (NestJS)</em></div>
+<pre class="mono"><code><span class="c-m">// Business modules never parse tokens. They declare who may call them.</span>
+<span class="c-p">@Controller</span>(<span class="c-s">'clients'</span>)
+<span class="c-p">@UseGuards</span>(JwtAuthGuard, RolesGuard)       <span class="c-m">// from AuthModule</span>
+<span class="c-k">export class</span> ClientsController {
+  <span class="c-p">@Get</span>(<span class="c-s">':id'</span>)
+  <span class="c-p">@Roles</span>(<span class="c-s">'partner'</span>, <span class="c-s">'staff'</span>)
+  findOne(<span class="c-p">@Param</span>(<span class="c-s">'id'</span>) id: <span class="c-v">string</span>, <span class="c-p">@User</span>() user: AuthUser) {
+    <span class="c-k">return</span> <span class="c-k">this</span>.clients.findForUser(id, user); <span class="c-m">// ownership check</span>
+  }
+}</code></pre>
+              </div>
+              </details>
+              <p class="note">The firm's system is internal, so I can't link it or show its code. The same ideas run in public in <a href="#lab">the Live API</a> above.</p>
+            </div>
+          </article>
+
+          <article class="case" id="case-spring" data-reveal>
+            <div>
+              <p class="case-meta mono">Dec 2021 – Feb 2024 · Accenture</p>
+              <h3>A feedback and document platform (client figure: 10,000+ concurrent users)</h3>
+              <p class="org">Application Development Associate · Accenture, Bengaluru</p>
+              <dl>
+                <dt>The problem</dt>
+                <dd>Clients used one platform to send feedback and upload documents. By the client's figure it served 10,000+ people online at once, and slow endpoints and big uploads were keeping requests open too long.</dd>
+                <dt>What I built, in a team</dt>
+                <dd><ul>
+                  <li><b>Spring Boot microservices</b>, written by me and the team; they ran on <b>Azure AKS</b>, deployed by the platform team.</li>
+                  <li><b>REST APIs on PostgreSQL:</b> worked on slow endpoints with query and index tuning and <b>Redis</b> caching.</li>
+                  <li><b>Uploads to Amazon S3</b>, with processing moved off the request path to consumers through <b>event-driven messaging</b>.</li>
+                  <li><b>Spring Security with JWT</b> and role-based access on the endpoints.</li>
+                  <li><b>Code reviews</b> in Azure DevOps for the team, and mentoring junior developers.</li>
+                </ul></dd>
+                <dt>What changed</dt>
+                <dd class="result"><b>10,000+ concurrent users (client figure)</b><b>uploads off the request path</b></dd>
+              </dl>
+            </div>
+            <div class="example">
+              <div class="widget" data-widget="queue">
+                <p class="w-cap mono">try it · 40 users upload at once (simulation)</p>
+                <div class="w-row">
+                  <button type="button" class="w-btn ghost" data-mode="sync">Process inside the request</button>
+                  <button type="button" class="w-btn" data-mode="queue">S3 + event, answer 202</button>
+                </div>
+                <div class="qbar"><span></span></div>
+                <p class="qdepth mono">idle</p>
+                <pre class="w-out mono" aria-live="polite">Each document takes ~900 ms to process. Watch who waits for it.</pre>
+              </div>
+              <details class="peek"><summary>See the pattern in code</summary>
+<div class="terminal slim">
+                <div class="term-bar"><span></span><span></span><span></span><em class="mono">example · answer fast, process later (Spring Boot)</em></div>
+<pre class="mono"><code><span class="c-p">@PostMapping</span>(<span class="c-s">"/documents"</span>)
+<span class="c-p">@PreAuthorize</span>(<span class="c-s">"hasRole('CLIENT')"</span>)
+<span class="c-k">public</span> ResponseEntity&lt;Accepted&gt; upload(<span class="c-p">@RequestParam</span> MultipartFile file,
+                                       <span class="c-p">@AuthenticationPrincipal</span> Jwt jwt) {
+  String key = storage.put(file);                         <span class="c-m">// Amazon S3</span>
+  events.publish(<span class="c-s">"document-uploaded"</span>, <span class="c-k">new</span> Uploaded(key, jwt.getSubject()));
+  <span class="c-k">return</span> ResponseEntity.accepted().body(<span class="c-k">new</span> Accepted(key)); <span class="c-m">// 202 in ms</span>
+}
+
+<span class="c-m">// Hot, rarely-changing reads come from Redis, not Postgres.</span>
+<span class="c-p">@Cacheable</span>(value = <span class="c-s">"feedback-summary"</span>, key = <span class="c-s">"#clientId"</span>)
+<span class="c-k">public</span> FeedbackSummary summary(<span class="c-k">long</span> clientId) { ... }</code></pre>
+              </div>
+              </details>
+              <p class="note">The client code stays with Accenture's client. The same patterns are in my public <a href="https://github.com/iamsrkg/task-management-api" target="_blank" rel="noopener">task-management-api</a>.</p>
+            </div>
+            <figure class="arch case-arch">
+              <p class="case-arch-cap mono">how the platform fit together (simplified)</p>
+              <div class="arch-scroll">
+                <svg viewBox="0 0 980 444" role="img" aria-labelledby="pf-title">
+                  <title id="pf-title">Clients reach two Spring Boot microservices through the ingress of an Azure AKS cluster run by the platform team. The feedback service reads and writes PostgreSQL with Redis as a cache. The document service stores uploads in Amazon S3 and publishes an event through event-driven messaging; workers consume it, fetch the file from S3 and write results to PostgreSQL. The platform team deployed the services to the cluster.</title>
+                  <defs><marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+                  <!-- Azure AKS boundary -->
+                  <rect x="180" y="16" width="620" height="388" rx="14" fill="none" stroke="var(--accent)" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="6 6"/>
+                  <text class="lbl" x="196" y="38">Azure AKS · run by the platform team</text>
+                  <!-- edges -->
+                  <path class="e hot" d="M130 206 H206" marker-end="url(#arrP)"/>
+                  <path class="e hot" d="M330 190 L400 104" marker-end="url(#arrP)"/>
+                  <path class="e hot" d="M330 222 L400 300" marker-end="url(#arrP)"/>
+                  <path class="e" d="M560 90 H616" marker-end="url(#arrP)"/>
+                  <path class="e" d="M560 108 L616 158" marker-end="url(#arrP)"/>
+                  <path class="e hot" d="M560 300 H616" marker-end="url(#arrP)"/>
+                  <path class="e hot" d="M548 332 C 570 438, 830 440, 880 358" marker-end="url(#arrP)"/>
+                  <path class="e back" d="M694 328 V356" marker-end="url(#arrP)"/>
+                  <path class="e back" d="M774 368 L 840 336" marker-end="url(#arrP)"/>
+                  <path class="e" d="M774 386 C 812 380, 812 110, 776 92" marker-end="url(#arrP)"/>
+                  <path class="e" d="M110 380 H206" marker-end="url(#arrP)"/>
+                  <text class="lbl" x="136" y="198">HTTPS</text>
+                  <text class="lbl" x="566" y="292">publish</text>
+                  <text class="lbl" x="702" y="350">consume</text>
+                  <text class="lbl" x="812" y="228">write</text><text class="lbl" x="812" y="242">results</text><text class="lbl" x="784" y="340">fetch</text><text class="lbl" x="676" y="436">upload</text>
+                  <text class="lbl" x="116" y="372">deploy</text>
+                  <!-- nodes -->
+                  <g class="n"><rect x="10" y="178" width="120" height="56" rx="10"/><text class="t" x="70" y="202">Clients</text><text class="s" x="70" y="220">10,000+ (client figure)</text></g>
+                  <g class="n hot"><rect x="206" y="178" width="124" height="56" rx="10"/><text class="t" x="268" y="202">Ingress</text><text class="s" x="268" y="220">load balancing</text></g>
+                  <g class="n hot"><rect x="400" y="70" width="160" height="62" rx="10"/><text class="t" x="480" y="94">Feedback service</text><text class="s" x="480" y="112">Spring Boot · JWT/RBAC</text></g>
+                  <g class="n hot"><rect x="400" y="270" width="160" height="62" rx="10"/><text class="t" x="480" y="294">Document service</text><text class="s" x="480" y="312">Spring Boot · JWT/RBAC</text></g>
+                  <g class="n"><rect x="616" y="64" width="156" height="52" rx="10"/><text class="t" x="694" y="86">PostgreSQL</text><text class="s" x="694" y="104">tuned indexes</text></g>
+                  <g class="n"><rect x="616" y="140" width="156" height="46" rx="10"/><text class="t" x="694" y="160">Redis</text><text class="s" x="694" y="176">hot reads</text></g>
+                  <g class="n hot"><rect x="616" y="274" width="156" height="54" rx="10"/><text class="t" x="694" y="296">Messaging</text><text class="s" x="694" y="314">document events</text></g>
+                  <g class="n"><rect x="616" y="356" width="156" height="44" rx="10"/><text class="t" x="694" y="382">Workers</text></g>
+                  <g class="n"><rect x="842" y="300" width="128" height="56" rx="10"/><text class="t" x="906" y="324">Amazon S3</text><text class="s" x="906" y="342">uploaded files</text></g>
+                  <g class="n"><rect x="10" y="356" width="100" height="48" rx="10"/><text class="t" x="60" y="376">Platform team</text><text class="s" x="60" y="393">deploys · Docker</text></g>
+                </svg>
+              </div>
+              <figcaption>The shape of the platform, drawn from memory and simplified, with no client specifics. The fast path (clients → services → Redis/PostgreSQL) answers in milliseconds; uploads go to S3 and an event, and workers do the slow processing off the request path. That split kept the fast path fast on a platform serving 10,000+ concurrent users (client figure).</figcaption>
+            </figure>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LIVE API ============ -->
+    <section id="lab" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Live API</p>
+        <div class="sec-head">
+          <h2 class="sec-title">Your turn: send your own request</h2>
+          <a class="more mono" href="https://github.com/iamsrkg/task-management-api" target="_blank" rel="noopener">Spring Boot source →</a>
+        </div>
+        <p class="section-lede">This API really runs, in your browser. It's a port of my <a href="https://github.com/iamsrkg/task-management-api" target="_blank" rel="noopener">task-management-api</a>: the JWTs are actually HMAC-signed and passwords go through PBKDF2 with Web Crypto. Try one of the attacks, write your own request, or break the database and watch it cope: timeouts, retries and a circuit breaker.</p>
+
+        <div class="pg" id="playground">
+          <div class="pg-chaos" role="group" aria-label="Database failure switch">
+            <span class="pg-cap mono">database</span>
+            <button type="button" data-db="healthy" aria-pressed="true">healthy</button>
+            <button type="button" data-db="slow" aria-pressed="false">slow</button>
+            <button type="button" data-db="down" aria-pressed="false">down</button>
+            <span class="pg-breaker mono" data-state="closed">circuit breaker: closed</span>
+            <span class="pg-chaos-hint">Break it, then send a few requests: watch the timeouts, retries and the circuit breaker in the trace.</span>
+          </div>
+          <div class="pg-scenarios" role="group" aria-label="Scenarios">
+            <button type="button" data-scenario="health">Health check <span class="st s2">200</span></button>
+            <button type="button" data-scenario="login">Log in as alice <span class="st s2">200</span></button>
+            <button type="button" data-scenario="list">List my tasks <span class="st s2">200</span></button>
+            <button type="button" data-scenario="tenant">Read bob's task <span class="st s4">404</span></button>
+            <button type="button" data-scenario="noauth">No token <span class="st s4">401</span></button>
+            <button type="button" data-scenario="tamper">Forge admin JWT <span class="st s4">401</span></button>
+            <button type="button" data-scenario="admin">User → admin API <span class="st s4">403</span></button>
+            <button type="button" data-scenario="invalid">Invalid payload <span class="st s4">400</span></button>
+            <button type="button" data-scenario="conflict">Concurrent edit <span class="st s4">409</span></button>
+            <button type="button" data-scenario="idempotent">Retry a POST <span class="st s2">201 ×1</span></button>
+            <button type="button" data-scenario="burst">Traffic burst <span class="st s4">429</span></button>
+          </div>
+
+          <div class="pg-grid">
+            <form class="pg-req" id="pg-form" autocomplete="off">
+              <p class="pg-cap mono">request</p>
+              <div class="pg-line">
+                <label class="sr-only" for="pg-method">Method</label>
+                <select id="pg-method">
+                  <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option>
+                </select>
+                <label class="sr-only" for="pg-path">Path</label>
+                <input id="pg-path" value="/actuator/health" spellcheck="false">
+                <button type="submit" class="btn btn-primary">Send</button>
+              </div>
+              <label class="pg-auth"><input type="checkbox" id="pg-useauth" checked> <span class="mono">Authorization: Bearer</span> <code id="pg-token">not logged in</code></label>
+              <label class="pg-auth pg-idem"><span class="mono">Idempotency-Key:</span> <input id="pg-idem" class="mono" placeholder="optional, for POST" autocomplete="off" spellcheck="false"></label>
+              <label class="sr-only" for="pg-body">JSON body</label>
+              <textarea id="pg-body" spellcheck="false" rows="7" placeholder='{ "json": "body for POST / PUT / PATCH" }'></textarea>
+              <details class="pg-more">
+                <summary>Endpoints &amp; demo users</summary>
+                <pre class="mono">POST   /api/auth/register   {username, password}
+POST   /api/auth/login      {username, password}
+GET    /api/users/me
+GET    /api/admin/users     ADMIN only
+GET    /api/projects
+POST   /api/projects        {name}
+GET    /api/tasks?status=&amp;page=&amp;size=&amp;sort=
+GET    /api/tasks/{id}
+POST   /api/tasks           {title, projectId, status?, assigneeId?}
+PUT    /api/tasks/{id}      {title, status, version}
+PATCH  /api/tasks/{id}/status {status}
+DELETE /api/tasks/{id}      owner only
+GET    /actuator/health
+
+users: alice / alice123 · bob / bob123 · admin / admin123</pre>
+              </details>
+              <details class="pg-more">
+                <summary>Decoded JWT</summary>
+                <pre class="mono" id="pg-jwt">Log in to get a token.</pre>
+              </details>
+              <p class="pg-hint">State lives in memory, so reload the page to reset it.</p>
+            </form>
+
+            <div class="pg-res" aria-live="polite">
+              <div class="pg-status"><span id="pg-code" class="pg-code">…</span><span id="pg-time" class="pg-time mono"></span></div>
+              <p class="pg-cap mono">request trace · time per step</p>
+              <ol class="pg-trace" id="pg-trace"></ol>
+              <p class="pg-cap mono">response headers</p>
+              <pre class="pg-headers mono" id="pg-headers"></pre>
+              <p class="pg-cap mono">body</p>
+              <pre class="pg-out mono" id="pg-out"></pre>
+            </div>
+          </div>
+
+          <div class="pg-log">
+            <div class="pg-log-head mono">server.log</div>
+            <div class="mono" id="pg-log" tabindex="0" aria-label="Server log"></div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -281,7 +838,7 @@
       <div class="wrap journey-intro">
         <p class="eyebrow">How I build</p>
         <h2 class="sec-title">One request, followed through a backend</h2>
-        <p class="section-lede">Instead of a list of skills, here is <span class="mono">GET /hire/sudheer</span> going through a backend: edge, rate limiter, auth, service, cache and database, queue. At each stop I show the principle I follow and where I have built that part myself.</p>
+        <p class="section-lede">An interactive walk-through: <span class="mono">GET /hire/sudheer</span> going through a backend: edge, rate limiter, auth, service, cache and database, queue. At each stop I show the principle I follow and where I have built that part myself.</p>
       </div>
       <div class="hud" aria-hidden="true">
         <div class="wrap hud-inner mono">
@@ -549,140 +1106,16 @@
       </div>
     </section>
 
-    <!-- ============ LIVE API ============ -->
-    <section id="lab" class="section">
-      <div class="wrap">
-        <p class="eyebrow">Live API</p>
-        <div class="sec-head">
-          <h2 class="sec-title">Your turn: send your own request</h2>
-          <a class="more mono" href="https://github.com/iamsrkg/task-management-api" target="_blank" rel="noopener">Spring Boot source →</a>
-        </div>
-        <p class="section-lede">This is the API from the hops above, and it really runs. It's a browser port of my <a href="https://github.com/iamsrkg/task-management-api" target="_blank" rel="noopener">task-management-api</a>: the JWTs are actually HMAC-signed and passwords go through PBKDF2 with Web Crypto. Try one of the attacks, write your own request, or break the database and watch it cope: timeouts, retries and a circuit breaker.</p>
-
-        <div class="pg" id="playground">
-          <div class="pg-chaos" role="group" aria-label="Database failure switch">
-            <span class="pg-cap mono">database</span>
-            <button type="button" data-db="healthy" aria-pressed="true">healthy</button>
-            <button type="button" data-db="slow" aria-pressed="false">slow</button>
-            <button type="button" data-db="down" aria-pressed="false">down</button>
-            <span class="pg-breaker mono" data-state="closed">circuit breaker: closed</span>
-            <span class="pg-chaos-hint">Break it, then send a few requests: watch the timeouts, retries and the circuit breaker in the trace.</span>
-          </div>
-          <div class="pg-scenarios" role="group" aria-label="Scenarios">
-            <button type="button" data-scenario="health">Health check <span class="st s2">200</span></button>
-            <button type="button" data-scenario="login">Log in as alice <span class="st s2">200</span></button>
-            <button type="button" data-scenario="list">List my tasks <span class="st s2">200</span></button>
-            <button type="button" data-scenario="tenant">Read bob's task <span class="st s4">404</span></button>
-            <button type="button" data-scenario="noauth">No token <span class="st s4">401</span></button>
-            <button type="button" data-scenario="tamper">Forge admin JWT <span class="st s4">401</span></button>
-            <button type="button" data-scenario="admin">User → admin API <span class="st s4">403</span></button>
-            <button type="button" data-scenario="invalid">Invalid payload <span class="st s4">400</span></button>
-            <button type="button" data-scenario="conflict">Concurrent edit <span class="st s4">409</span></button>
-            <button type="button" data-scenario="idempotent">Retry a POST <span class="st s2">201 ×1</span></button>
-            <button type="button" data-scenario="burst">Traffic burst <span class="st s4">429</span></button>
-          </div>
-
-          <div class="pg-grid">
-            <form class="pg-req" id="pg-form" autocomplete="off">
-              <p class="pg-cap mono">request</p>
-              <div class="pg-line">
-                <label class="sr-only" for="pg-method">Method</label>
-                <select id="pg-method">
-                  <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option>
-                </select>
-                <label class="sr-only" for="pg-path">Path</label>
-                <input id="pg-path" value="/actuator/health" spellcheck="false">
-                <button type="submit" class="btn btn-primary">Send</button>
-              </div>
-              <label class="pg-auth"><input type="checkbox" id="pg-useauth" checked> <span class="mono">Authorization: Bearer</span> <code id="pg-token">not logged in</code></label>
-              <label class="pg-auth pg-idem"><span class="mono">Idempotency-Key:</span> <input id="pg-idem" class="mono" placeholder="optional, for POST" autocomplete="off" spellcheck="false"></label>
-              <label class="sr-only" for="pg-body">JSON body</label>
-              <textarea id="pg-body" spellcheck="false" rows="7" placeholder='{ "json": "body for POST / PUT / PATCH" }'></textarea>
-              <details class="pg-more">
-                <summary>Endpoints &amp; demo users</summary>
-                <pre class="mono">POST   /api/auth/register   {username, password}
-POST   /api/auth/login      {username, password}
-GET    /api/users/me
-GET    /api/admin/users     ADMIN only
-GET    /api/projects
-POST   /api/projects        {name}
-GET    /api/tasks?status=&amp;page=&amp;size=&amp;sort=
-GET    /api/tasks/{id}
-POST   /api/tasks           {title, projectId, status?, assigneeId?}
-PUT    /api/tasks/{id}      {title, status, version}
-PATCH  /api/tasks/{id}/status {status}
-DELETE /api/tasks/{id}      owner only
-GET    /actuator/health
-
-users: alice / alice123 · bob / bob123 · admin / admin123</pre>
-              </details>
-              <details class="pg-more">
-                <summary>Decoded JWT</summary>
-                <pre class="mono" id="pg-jwt">Log in to get a token.</pre>
-              </details>
-              <p class="pg-hint">State lives in memory, so reload the page to reset it.</p>
-            </form>
-
-            <div class="pg-res" aria-live="polite">
-              <div class="pg-status"><span id="pg-code" class="pg-code">…</span><span id="pg-time" class="pg-time mono"></span></div>
-              <p class="pg-cap mono">request trace · time per step</p>
-              <ol class="pg-trace" id="pg-trace"></ol>
-              <p class="pg-cap mono">response headers</p>
-              <pre class="pg-headers mono" id="pg-headers"></pre>
-              <p class="pg-cap mono">body</p>
-              <pre class="pg-out mono" id="pg-out"></pre>
-            </div>
-          </div>
-
-          <div class="pg-log">
-            <div class="pg-log-head mono">server.log</div>
-            <div class="mono" id="pg-log" tabindex="0" aria-label="Server log"></div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
     <!-- ============ PROJECTS ============ -->
     <section id="github" class="section">
       <div class="wrap">
-        <p class="eyebrow">Projects</p>
+        <p class="eyebrow">More projects</p>
         <div class="sec-head">
-          <h2 class="sec-title">More projects, live and running</h2>
+          <h2 class="sec-title">Smaller projects, also live</h2>
           <a class="more mono" href="https://github.com/iamsrkg" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>github.com/iamsrkg →</a>
         </div>
-        <p class="section-lede">Things I've built or rebuilt, besides <a href="#proj-jodoyatra">JodoYatra</a>. Each one runs, so open the live version first; where the code is public, read it next. The screenshots are of the live pages.</p>
+        <p class="section-lede">Earlier and smaller things I built. Each one runs, so open the live version first. The screenshots are of the live pages.</p>
         <div class="cards">
-          <article class="card card-feature" id="proj-opsflow" data-reveal>
-            <a class="shot" href="https://iamsrkg.github.io/opsflow-ai/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/opsflow-640.webp" srcset="img/opsflow-640.webp 640w, img/opsflow-1200.webp 1200w" sizes="(max-width: 1000px) calc(100vw - 32px), 580px" width="1200" height="750" loading="lazy" decoding="async" alt=""></a>
-            <p class="card-kicker mono">Backend · Java 17 · Spring Boot 3.3 · Kafka · public code</p>
-            <h3><a href="https://github.com/iamsrkg/opsflow-ai" target="_blank" rel="noopener">OpsFlow AI</a></h3>
-            <p><b>The problem.</b> A support team handles problems like a payment that was charged but never confirmed. Each fix must be traceable, approved, and never applied twice.</p>
-            <p><b>What I built.</b> A system that tracks each problem through fixed steps, works out what probably happened, suggests a fix, and waits for a manager to approve it. Underneath: a request moves through fixed states with optimistic locking. Every change goes to Kafka through a transactional outbox and is marked as sent only once the broker confirms it; the consumer handles each event once and moves unreadable messages to a dead-letter topic. Rate limiting runs on Redis. The AI step is retrieval-augmented generation: the closest runbook is found in pgvector with an embedding model, a language model recommends an action from it, and a manager has to approve. Both models run locally with no API key, and an evaluation scores them: the right runbook is in the top three for 30 of 30 questions and the right action for 12 of 16 requests, against 10 of 16 for keyword rules. 50 tests run against real Kafka, PostgreSQL and Redis, and CI starts the whole stack in Docker and tests it from outside. It also runs on Kubernetes: CI applies the manifests to a cluster, then kills the backend and database pods and checks both come back with the data.</p>
-            <p><b>Result.</b> Load-tested on a 4-CPU machine: about 590 requests a second at a p95 of 188 ms, with all 23,622 events delivered and handled once. <a href="https://github.com/iamsrkg/opsflow-ai#load-test" target="_blank" rel="noopener">How it was measured ↗</a></p>
-            <p class="tags"><span>Java 17</span><span>Spring Boot 3.3</span><span>Kafka</span><span>PostgreSQL + pgvector</span><span>Redis</span><span>Flyway</span><span>RAG · Ollama</span><span>Testcontainers</span><span>k6</span><span>Docker Compose</span><span>Kubernetes</span><span>React + TypeScript</span></p>
-            <p class="card-links"><a href="opsflow/">How it works →</a> <a class="live" href="https://codespaces.new/iamsrkg/opsflow-ai?quickstart=1" target="_blank" rel="noopener">Run the whole stack ↗</a> <a href="https://iamsrkg.github.io/opsflow-ai/" target="_blank" rel="noopener">Dashboard preview ↗</a> <a href="https://github.com/iamsrkg/opsflow-ai" target="_blank" rel="noopener">Code ↗</a></p>
-            <p class="run-note">Starts the dashboard, backend, PostgreSQL, Kafka and Redis in your own GitHub account (free; the first start takes a few minutes). The preview (pictured) is the dashboard alone, on sample data.</p>
-            <div class="runcmd"><span class="runcmd-cap mono">or on your machine, with Docker</span><code class="mono">git clone https://github.com/iamsrkg/opsflow-ai && cd opsflow-ai && docker compose up --build</code><button type="button" class="runcmd-copy mono" data-copy="git clone https://github.com/iamsrkg/opsflow-ai && cd opsflow-ai && docker compose up --build">copy</button></div>
-          </article>
-          <article class="card" id="proj-task-api" data-reveal>
-            <div class="shot shot-code" aria-hidden="true"><span><span class="c-m"># task-management-api · the endpoints</span>
-POST   /api/auth/login      <span class="c-ok">200</span> JWT + refresh
-GET    /api/tasks?status=   <span class="c-ok">200</span> per tenant
-GET    /api/tasks/{bob's}   <span class="c-s">404</span> not 403
-PUT    /api/tasks/{id}      <span class="c-s">409</span> stale version
-GET    /api/admin/users     <span class="c-s">403</span> role USER
-POST   /api/tasks  ×12      <span class="c-s">429</span> + Retry-After</span></div>
-            <p class="card-kicker mono">Backend · Java 21 · Spring Boot 4 · public code</p>
-            <h3><a href="https://github.com/iamsrkg/task-management-api" target="_blank" rel="noopener">task-management-api</a></h3>
-            <p><b>The problem.</b> A multi-tenant API where one customer must never see another's data, two people can edit the same record, and a noisy client cannot take the service down.</p>
-            <p><b>What I built.</b> The Spring Boot service the Live API is based on. JWT auth with roles and refresh tokens that rotate, per-tenant queries (someone else's task is a 404), optimistic locking (409), a token-bucket rate limiter whose buckets can live in Redis so several instances share one limit (429), Flyway migrations, request IDs and one error format.</p>
-            <p><b>Result.</b> CI runs 26 tests, then starts the service with real PostgreSQL and Redis and checks the migrations, the refresh flow and the rate limit. Open it in Codespaces and you get the real service with Swagger UI to click through.</p>
-            <p class="tags"><span>Java 21</span><span>Spring Boot 4</span><span>Spring Security 7</span><span>Spring Data JPA</span><span>PostgreSQL</span><span>Flyway</span><span>Redis</span><span>JUnit 5 + MockMvc</span><span>Docker</span></p>
-            <p class="card-links"><a class="live" href="https://codespaces.new/iamsrkg/task-management-api?quickstart=1" target="_blank" rel="noopener">Run the real API ↗</a> <a href="#lab">Browser demo ↑</a> <a href="https://github.com/iamsrkg/task-management-api" target="_blank" rel="noopener">Code ↗</a></p>
-            <p class="run-note">Starts Spring Boot, PostgreSQL and Redis in your own GitHub account (free, about 2–3 minutes), then opens Swagger UI.</p>
-            <div class="runcmd"><span class="runcmd-cap mono">or on your machine, with Docker</span><code class="mono">git clone https://github.com/iamsrkg/task-management-api && cd task-management-api && docker compose up --build</code><button type="button" class="runcmd-copy mono" data-copy="git clone https://github.com/iamsrkg/task-management-api && cd task-management-api && docker compose up --build">copy</button></div>
-          </article>
           <article class="card" id="proj-video" data-reveal>
             <a class="shot" href="https://iamsrkg.github.io/Video-Based-Dynamic-Human-Authentication-System/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/video-auth-640.webp" srcset="img/video-auth-640.webp 640w, img/video-auth-1200.webp 1200w" sizes="(max-width: 1000px) calc(100vw - 32px), 580px" width="1200" height="750" loading="lazy" decoding="async" alt=""></a>
             <p class="card-kicker mono">Full stack · OpenCV · runs in the browser</p>
@@ -706,253 +1139,6 @@ POST   /api/tasks  ×12      <span class="c-s">429</span> + Retry-After</span></
             <p class="tags"><span>JavaScript</span><span>Web Crypto</span><span>CSS</span><span>SVG</span></p>
             <p class="card-links"><a class="live" href="#top">You're on it ↑</a> <a href="https://github.com/iamsrkg/portfolio" target="_blank" rel="noopener">Code ↗</a></p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ THE WORK, JOB BY JOB ============ -->
-    <section id="work" class="section">
-      <div class="wrap">
-        <p class="eyebrow">Experience</p>
-        <h2 class="sec-title">What I built at work, and how</h2>
-        <p class="section-lede">The same story, job by job: what the problem was, what I built and what changed. I can't share client code, so each job has a small simulation you can click, and a short sketch of the pattern I used.</p>
-        <div class="cases">
-
-          <article class="case case-solo" id="case-stealth" data-reveal>
-            <div>
-              <p class="case-meta mono">Nov 2026 – now · own products, in stealth</p>
-              <h3>Building early-stage products of my own</h3>
-              <p class="org">Sole engineer, end to end · Bangkok</p>
-              <dl>
-                <dt>What I'm building with</dt>
-                <dd><ul>
-                  <li><b>Backend:</b> Java 21 and Spring Boot 4 on PostgreSQL.</li>
-                  <li><b>Frontend:</b> Next.js, deployed on Cloudflare.</li>
-                  <li><b>Many languages,</b> including right-to-left ones.</li>
-                  <li><b>Releases:</b> every change goes to a pre-production stage and through release checks before it goes live.</li>
-                </ul></dd>
-              </dl>
-              <p class="note">These products are still in stealth, so I can't name or link them yet. I'm happy to talk through the engineering in an interview.</p>
-            </div>
-          </article>
-
-          <article class="case" id="case-m365" data-reveal>
-            <div>
-              <p class="case-meta mono">Mar 2024 – Oct 2026 · Accenture</p>
-              <h3>Enterprise Microsoft 365: running it, releasing safely, automating on request</h3>
-              <p class="org">Infra Managed Service Analyst · Accenture, Bengaluru</p>
-              <dl>
-                <dt>The problem</dt>
-                <dd>An enterprise Microsoft 365 environment with 40,000+ users and around 100,000 sites. It had to stay healthy, new features had to go live without security surprises, and a lot of admin work was done by hand, one portal at a time.</dd>
-                <dt>What I did</dt>
-                <dd><ul>
-                  <li><b>Ran the platform:</b> maintenance and configuration across SharePoint, Teams, OneDrive and Power Platform, plus L2/L3 tickets when they came in.</li>
-                  <li><b>Release decisions:</b> decided with the client which new features went live, tested each one with business stakeholders (UAT) and planned the rollout with the security team and other owners (access, data exposure).</li>
-                  <li><b>Automation on request:</b> admin workflows in <b>PowerShell 7</b> on the <b>Microsoft Graph API</b> for provisioning, governance and reporting, written when the client asked for them.</li>
-                  <li><b>PnP PowerShell</b> automation for tenant-wide governance checks.</li>
-                  <li><b>Governance reports and dashboards</b> so the platform team could see compliance and usage across all 40,000+ users.</li>
-                  <li><b>Mentoring:</b> I helped junior team members with automation.</li>
-                </ul></dd>
-                <dt>What changed</dt>
-                <dd class="result"><b>75% less manual effort</b><b>40,000+ users</b><b>~100,000 sites</b></dd>
-              </dl>
-            </div>
-            <div class="example">
-              <div class="widget" data-widget="graph">
-                <p class="w-cap mono">try it · a tenant-wide governance run over a paged API (simulation)</p>
-                <div class="w-row">
-                  <button type="button" class="w-btn" data-act="run">Find ownerless Teams</button>
-                  <button type="button" class="w-btn ghost" data-act="csv" hidden>Download the report (CSV)</button>
-                </div>
-                <pre class="w-out mono" aria-live="polite">230 Teams in this pretend tenant. The API returns 100 per page.</pre>
-              </div>
-              <details class="peek"><summary>See the pattern in code</summary>
-<div class="terminal slim">
-                <div class="term-bar"><span></span><span></span><span></span><em class="mono">example · a governance report over Graph</em></div>
-<pre class="mono"><code><span class="c-m"># Find every Team with no owner. Graph pages its results, so follow nextLink.</span>
-$uri = <span class="c-s">'https://graph.microsoft.com/v1.0/groups?$select=id,displayName' +
-       '&amp;$filter=resourceProvisioningOptions/Any(x:x eq ''Team'')'</span>
-$report = <span class="c-k">do</span> {
-  $page = <span class="c-p">Invoke-MgGraphRequest</span> -Uri $uri
-  <span class="c-k">foreach</span> ($g <span class="c-k">in</span> $page.value) {
-    $owners = <span class="c-p">Invoke-MgGraphRequest</span> -Uri <span class="c-s">"https://graph.microsoft.com/v1.0/groups/$($g.id)/owners"</span>
-    <span class="c-k">if</span> (-not $owners.value) { [pscustomobject]@{ Team = $g.displayName; Id = $g.id } }
-  }
-  $uri = $page.<span class="c-s">'@odata.nextLink'</span>
-} <span class="c-k">while</span> ($uri)
-
-$report | <span class="c-p">Export-Csv</span> ownerless-teams.csv -NoTypeInformation</code></pre>
-              </div>
-              </details>
-              <p class="note">It's still backend work: an API contract, paging, auth scopes and handling failures. The API just happens to be Microsoft's.</p>
-            </div>
-          </article>
-
-          <article class="case" id="case-freelance" data-reveal>
-            <div>
-              <p class="case-meta mono">2025 – 26 · freelance, sole engineer</p>
-              <h3>An internal client management platform</h3>
-              <p class="org">Backend Engineer · a chartered accountancy firm (freelance)</p>
-              <dl>
-                <dt>The problem</dt>
-                <dd>The firm managed its clients and internal work by hand. They wanted one secure internal platform for it. An early version existed; I rebuilt the product as the sole engineer from December 2025.</dd>
-                <dt>What I built</dt>
-                <dd><ul>
-                  <li><b>Architecture:</b> Node.js, NestJS and TypeScript in a hybrid service-oriented design, with <b>authentication split out from the core business services</b>.</li>
-                  <li><b>Security:</b> JWT, RBAC, rate limiting, IP throttling and audit logging.</li>
-                  <li><b>Content:</b> a headless CMS with <b>Type-2 audit versioning</b> (every edit is a new row, nothing is overwritten) and automatic SEO metadata.</li>
-                  <li><b>Data:</b> MySQL 8 with TypeORM and indexes on the hot queries.</li>
-                  <li><b>Delivery:</b> Docker Compose in production, with the backend, the auth service and the frontend in separate containers behind Nginx, built with multi-stage Dockerfiles.</li>
-                  <li><b>AI:</b> I used Claude Code to move faster, and every change went through tests and review.</li>
-                </ul></dd>
-                <dt>What changed</dt>
-                <dd class="result"><b>auth in its own service</b><b>full version history</b><b>deploys 20 → 3 min</b></dd>
-              </dl>
-            </div>
-            <div class="example">
-              <div class="widget" data-widget="type2">
-                <p class="w-cap mono">try it · a CMS page with Type-2 versioning (simulation)</p>
-                <label class="sr-only" for="t2-body">Page text</label>
-                <textarea id="t2-body" class="w-input mono" rows="2" spellcheck="false"></textarea>
-                <div class="w-row">
-                  <label class="w-toggle">edit as <select class="w-select mono"><option>partner</option><option>staff</option><option>client</option></select></label>
-                  <button type="button" class="w-btn" data-act="save">Save a new version</button>
-                </div>
-                <div class="t2-wrap"><table class="t2 mono"><thead><tr><th>ver</th><th>body</th><th>by</th><th>valid_from</th><th>valid_to</th></tr></thead><tbody></tbody></table></div>
-                <label class="w-toggle">time travel <input type="range" min="0" max="1" value="1"></label>
-                <pre class="w-out mono asof-out"></pre>
-              </div>
-              <details class="peek"><summary>See the pattern in code</summary>
-<div class="terminal slim">
-                <div class="term-bar"><span></span><span></span><span></span><em class="mono">example · Type-2 versioning in SQL</em></div>
-<pre class="mono"><code><span class="c-m">-- An edit never overwrites: it closes the current row and adds a new one.</span>
-<span class="c-k">UPDATE</span> page_versions
-   <span class="c-k">SET</span> valid_to = now(), is_current = <span class="c-v">false</span>
- <span class="c-k">WHERE</span> page_id = $1 <span class="c-k">AND</span> is_current;
-
-<span class="c-k">INSERT INTO</span> page_versions (page_id, body, edited_by, valid_from, is_current)
-<span class="c-k">VALUES</span> ($1, $2, $3, now(), <span class="c-v">true</span>);
-
-<span class="c-m">-- "What did this page say on 1 Feb, and who changed it?"
--- is now a query, not a backup restore.</span>
-<span class="c-k">SELECT</span> body, edited_by <span class="c-k">FROM</span> page_versions
- <span class="c-k">WHERE</span> page_id = $1
-   <span class="c-k">AND</span> valid_from &lt;= <span class="c-s">'2026-02-01'</span>
-   <span class="c-k">AND</span> (valid_to <span class="c-k">IS NULL OR</span> valid_to &gt; <span class="c-s">'2026-02-01'</span>);</code></pre>
-              </div>
-              </details>
-              <details class="peek"><summary>See the pattern in code</summary>
-<div class="terminal slim">
-                <div class="term-bar"><span></span><span></span><span></span><em class="mono">example · auth as its own module (NestJS)</em></div>
-<pre class="mono"><code><span class="c-m">// Business modules never parse tokens. They declare who may call them.</span>
-<span class="c-p">@Controller</span>(<span class="c-s">'clients'</span>)
-<span class="c-p">@UseGuards</span>(JwtAuthGuard, RolesGuard)       <span class="c-m">// from AuthModule</span>
-<span class="c-k">export class</span> ClientsController {
-  <span class="c-p">@Get</span>(<span class="c-s">':id'</span>)
-  <span class="c-p">@Roles</span>(<span class="c-s">'partner'</span>, <span class="c-s">'staff'</span>)
-  findOne(<span class="c-p">@Param</span>(<span class="c-s">'id'</span>) id: <span class="c-v">string</span>, <span class="c-p">@User</span>() user: AuthUser) {
-    <span class="c-k">return</span> <span class="c-k">this</span>.clients.findForUser(id, user); <span class="c-m">// ownership check</span>
-  }
-}</code></pre>
-              </div>
-              </details>
-              <p class="note">The firm's system is internal, so I can't link it or show its code. The same ideas run in public in <a href="#lab">the Live API</a> above.</p>
-            </div>
-          </article>
-
-          <article class="case" id="case-spring" data-reveal>
-            <div>
-              <p class="case-meta mono">Dec 2021 – Feb 2024 · Accenture</p>
-              <h3>A feedback and document platform (client figure: 10,000+ concurrent users)</h3>
-              <p class="org">Application Development Associate · Accenture, Bengaluru</p>
-              <dl>
-                <dt>The problem</dt>
-                <dd>Clients used one platform to send feedback and upload documents. By the client's figure it served 10,000+ people online at once, and slow endpoints and big uploads were keeping requests open too long.</dd>
-                <dt>What I built, in a team</dt>
-                <dd><ul>
-                  <li><b>Spring Boot microservices</b>, written by me and the team; they ran on <b>Azure AKS</b>, deployed by the platform team.</li>
-                  <li><b>REST APIs on PostgreSQL:</b> worked on slow endpoints with query and index tuning and <b>Redis</b> caching.</li>
-                  <li><b>Uploads to Amazon S3</b>, with processing moved off the request path to consumers through <b>event-driven messaging</b>.</li>
-                  <li><b>Spring Security with JWT</b> and role-based access on the endpoints.</li>
-                  <li><b>Code reviews</b> in Azure DevOps for the team, and mentoring junior developers.</li>
-                </ul></dd>
-                <dt>What changed</dt>
-                <dd class="result"><b>10,000+ concurrent users (client figure)</b><b>uploads off the request path</b></dd>
-              </dl>
-            </div>
-            <div class="example">
-              <div class="widget" data-widget="queue">
-                <p class="w-cap mono">try it · 40 users upload at once (simulation)</p>
-                <div class="w-row">
-                  <button type="button" class="w-btn ghost" data-mode="sync">Process inside the request</button>
-                  <button type="button" class="w-btn" data-mode="queue">S3 + event, answer 202</button>
-                </div>
-                <div class="qbar"><span></span></div>
-                <p class="qdepth mono">idle</p>
-                <pre class="w-out mono" aria-live="polite">Each document takes ~900 ms to process. Watch who waits for it.</pre>
-              </div>
-              <details class="peek"><summary>See the pattern in code</summary>
-<div class="terminal slim">
-                <div class="term-bar"><span></span><span></span><span></span><em class="mono">example · answer fast, process later (Spring Boot)</em></div>
-<pre class="mono"><code><span class="c-p">@PostMapping</span>(<span class="c-s">"/documents"</span>)
-<span class="c-p">@PreAuthorize</span>(<span class="c-s">"hasRole('CLIENT')"</span>)
-<span class="c-k">public</span> ResponseEntity&lt;Accepted&gt; upload(<span class="c-p">@RequestParam</span> MultipartFile file,
-                                       <span class="c-p">@AuthenticationPrincipal</span> Jwt jwt) {
-  String key = storage.put(file);                         <span class="c-m">// Amazon S3</span>
-  events.publish(<span class="c-s">"document-uploaded"</span>, <span class="c-k">new</span> Uploaded(key, jwt.getSubject()));
-  <span class="c-k">return</span> ResponseEntity.accepted().body(<span class="c-k">new</span> Accepted(key)); <span class="c-m">// 202 in ms</span>
-}
-
-<span class="c-m">// Hot, rarely-changing reads come from Redis, not Postgres.</span>
-<span class="c-p">@Cacheable</span>(value = <span class="c-s">"feedback-summary"</span>, key = <span class="c-s">"#clientId"</span>)
-<span class="c-k">public</span> FeedbackSummary summary(<span class="c-k">long</span> clientId) { ... }</code></pre>
-              </div>
-              </details>
-              <p class="note">The client code stays with Accenture's client. The same patterns are in my public <a href="https://github.com/iamsrkg/task-management-api" target="_blank" rel="noopener">task-management-api</a>.</p>
-            </div>
-            <figure class="arch case-arch">
-              <p class="case-arch-cap mono">how the platform fit together (simplified)</p>
-              <div class="arch-scroll">
-                <svg viewBox="0 0 980 444" role="img" aria-labelledby="pf-title">
-                  <title id="pf-title">Clients reach two Spring Boot microservices through the ingress of an Azure AKS cluster run by the platform team. The feedback service reads and writes PostgreSQL with Redis as a cache. The document service stores uploads in Amazon S3 and publishes an event through event-driven messaging; workers consume it, fetch the file from S3 and write results to PostgreSQL. The platform team deployed the services to the cluster.</title>
-                  <defs><marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
-                  <!-- Azure AKS boundary -->
-                  <rect x="180" y="16" width="620" height="388" rx="14" fill="none" stroke="var(--accent)" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="6 6"/>
-                  <text class="lbl" x="196" y="38">Azure AKS · run by the platform team</text>
-                  <!-- edges -->
-                  <path class="e hot" d="M130 206 H206" marker-end="url(#arrP)"/>
-                  <path class="e hot" d="M330 190 L400 104" marker-end="url(#arrP)"/>
-                  <path class="e hot" d="M330 222 L400 300" marker-end="url(#arrP)"/>
-                  <path class="e" d="M560 90 H616" marker-end="url(#arrP)"/>
-                  <path class="e" d="M560 108 L616 158" marker-end="url(#arrP)"/>
-                  <path class="e hot" d="M560 300 H616" marker-end="url(#arrP)"/>
-                  <path class="e hot" d="M548 332 C 570 438, 830 440, 880 358" marker-end="url(#arrP)"/>
-                  <path class="e back" d="M694 328 V356" marker-end="url(#arrP)"/>
-                  <path class="e back" d="M774 368 L 840 336" marker-end="url(#arrP)"/>
-                  <path class="e" d="M774 386 C 812 380, 812 110, 776 92" marker-end="url(#arrP)"/>
-                  <path class="e" d="M110 380 H206" marker-end="url(#arrP)"/>
-                  <text class="lbl" x="136" y="198">HTTPS</text>
-                  <text class="lbl" x="566" y="292">publish</text>
-                  <text class="lbl" x="702" y="350">consume</text>
-                  <text class="lbl" x="812" y="228">write</text><text class="lbl" x="812" y="242">results</text><text class="lbl" x="784" y="340">fetch</text><text class="lbl" x="676" y="436">upload</text>
-                  <text class="lbl" x="116" y="372">deploy</text>
-                  <!-- nodes -->
-                  <g class="n"><rect x="10" y="178" width="120" height="56" rx="10"/><text class="t" x="70" y="202">Clients</text><text class="s" x="70" y="220">10,000+ (client figure)</text></g>
-                  <g class="n hot"><rect x="206" y="178" width="124" height="56" rx="10"/><text class="t" x="268" y="202">Ingress</text><text class="s" x="268" y="220">load balancing</text></g>
-                  <g class="n hot"><rect x="400" y="70" width="160" height="62" rx="10"/><text class="t" x="480" y="94">Feedback service</text><text class="s" x="480" y="112">Spring Boot · JWT/RBAC</text></g>
-                  <g class="n hot"><rect x="400" y="270" width="160" height="62" rx="10"/><text class="t" x="480" y="294">Document service</text><text class="s" x="480" y="312">Spring Boot · JWT/RBAC</text></g>
-                  <g class="n"><rect x="616" y="64" width="156" height="52" rx="10"/><text class="t" x="694" y="86">PostgreSQL</text><text class="s" x="694" y="104">tuned indexes</text></g>
-                  <g class="n"><rect x="616" y="140" width="156" height="46" rx="10"/><text class="t" x="694" y="160">Redis</text><text class="s" x="694" y="176">hot reads</text></g>
-                  <g class="n hot"><rect x="616" y="274" width="156" height="54" rx="10"/><text class="t" x="694" y="296">Messaging</text><text class="s" x="694" y="314">document events</text></g>
-                  <g class="n"><rect x="616" y="356" width="156" height="44" rx="10"/><text class="t" x="694" y="382">Workers</text></g>
-                  <g class="n"><rect x="842" y="300" width="128" height="56" rx="10"/><text class="t" x="906" y="324">Amazon S3</text><text class="s" x="906" y="342">uploaded files</text></g>
-                  <g class="n"><rect x="10" y="356" width="100" height="48" rx="10"/><text class="t" x="60" y="376">Platform team</text><text class="s" x="60" y="393">deploys · Docker</text></g>
-                </svg>
-              </div>
-              <figcaption>The shape of the platform, drawn from memory and simplified, with no client specifics. The fast path (clients → services → Redis/PostgreSQL) answers in milliseconds; uploads go to S3 and an event, and workers do the slow processing off the request path. That split kept the fast path fast on a platform serving 10,000+ concurrent users (client figure).</figcaption>
-            </figure>
-          </article>
-
         </div>
       </div>
     </section>
@@ -1010,19 +1196,8 @@ $report | <span class="c-p">Export-Csv</span> ownerless-teams.csv -NoTypeInforma
 
         <div class="about-side">
           <div class="side-block">
-            <p class="pg-cap mono">what I work with · click to see it on this page</p>
-            <p class="sk-cap mono">java backend</p>
-            <div class="sk-list">
-              <a class="sk" href="#proj-task-api">Java 21 · Spring Boot</a> <a class="sk" href="#lab">REST APIs</a> <a class="sk" href="#hop-auth">Spring Security · JWT</a> <a class="sk" href="#proj-task-api">Spring Data JPA</a> <a class="sk" href="#proj-task-api">JUnit 5 · MockMvc</a> <a class="sk" href="#case-spring">Microservices</a>
-            </div>
-            <p class="sk-cap mono">backend</p>
-            <div class="sk-list">
-              <a class="sk" href="#proj-opsflow">Kafka</a> <a class="sk" href="#hop-data">PostgreSQL · MySQL</a> <a class="sk" href="#hop-data">Redis</a> <a class="sk" href="#hop-edge">Docker</a> <a class="sk" href="#hop-service">Kubernetes</a> <a class="sk" href="#hop-queue">AWS · S3</a> <a class="sk" href="#hop-edge">CI/CD</a> <a class="sk" href="#case-freelance">Node.js · NestJS</a>
-            </div>
-            <p class="sk-cap mono">full stack</p>
-            <div class="sk-list">
-              <a class="sk" href="#case-freelance">TypeScript</a> <a class="sk" href="#case-freelance">React</a> <a class="sk" href="#proj-ttt">React Native · Expo</a> <a class="sk" href="#proj-video">JavaScript</a>
-            </div>
+            <p class="pg-cap mono">skills</p>
+            <p class="side-link"><a href="#skills">Each skill with the proof next to it →</a></p>
           </div>
           <div class="side-block">
             <p class="pg-cap mono">credentials</p>
