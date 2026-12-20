@@ -866,3 +866,4 @@ main, .footer { position: relative; z-index: 1; }
 /* rendering work for long sections is skipped until they come near the screen */
 #brief, #proj-jodoyatra, #journey, #lab, #github, #work, #notes, #about, .response-section { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
 .card-links a { padding-block: 4px; }
+@media print { * { content-visibility: visible !important; } .fab-stack, .mesh, .mesh-hud, .nav, .hud { display: none !important; } }
