@@ -106,6 +106,12 @@
       page: location.href,
     };
 
+    // an instant push to my phone (ntfy app, private topic) next to the email; never blocks or fails the request
+    try {
+      fetch('https://ntfy.sh/srkg-cv-5ebe9e37395c', { method: 'POST', body: req.message, headers: { Title: req.subject, Tags: 'briefcase', Priority: 'high' } })
+        .catch(() => {});
+    } catch { /* offline: the email still goes */ }
+
     button.disabled = true;
     show('Sending…');
     const sent = await deliver(req, () => show('Still sending, this can take up to 30 seconds…'));
