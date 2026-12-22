@@ -39,7 +39,7 @@
     <p>This is what I built into the Live API on my portfolio:</p>
     <div class="terminal slim">
       <div class="term-bar"><span></span><span></span><span></span><em class="mono">playground.js · the Live API</em></div>
-      <pre class="mono"><code>const idemSlot = idemKey &amp;&amp; `${user ? user.sub : 'anonymous'}:${idemKey}`;
+      <pre class="mono" tabindex="0"><code>const idemSlot = idemKey &amp;&amp; `${user ? user.sub : 'anonymous'}:${idemKey}`;
 const fingerprint = `${req.method} ${pathname} ${(req.body || '').trim()}`;
 const seen = idemSlot &amp;&amp; IDEMPOTENCY.get(idemSlot);
 if (seen &amp;&amp; seen.fingerprint !== fingerprint) {

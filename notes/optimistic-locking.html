@@ -36,14 +36,14 @@
     <p>The task has a version number that JPA increments on every update:</p>
     <div class="terminal slim">
       <div class="term-bar"><span></span><span></span><span></span><em class="mono">Task.java</em></div>
-      <pre class="mono"><code>@Version
+      <pre class="mono" tabindex="0"><code>@Version
 private Long version;</code></pre>
     </div>
     <a class="src" href="https://github.com/iamsrkg/task-management-api/blob/ec24a529a5220af957a3c68693fc74d00d231df8/src/main/java/com/example/taskmanagement/entity/Task.java#L17-L18" target="_blank" rel="noopener">see it in the repo ↗</a>
     <p>Every update has to say which version it's based on. If the client doesn't send one, that's a 400, because an update without a version can't be checked. If the version is stale, the service refuses:</p>
     <div class="terminal slim">
       <div class="term-bar"><span></span><span></span><span></span><em class="mono">TaskService.java</em></div>
-      <pre class="mono"><code>if (request.getVersion() == null) {
+      <pre class="mono" tabindex="0"><code>if (request.getVersion() == null) {
     throw new IllegalArgumentException(&quot;version is required when updating a task (optimistic locking)&quot;);
 }
 // ...
@@ -57,7 +57,7 @@ if (!request.getVersion().equals(task.getVersion())) {
     <h2>The test replays the race</h2>
     <div class="terminal slim">
       <div class="term-bar"><span></span><span></span><span></span><em class="mono">ApiIntegrationTests.java</em></div>
-      <pre class="mono"><code>update(alice, taskId, 0L).andExpect(status().isOk()).andExpect(jsonPath(&quot;$.data.version&quot;).value(1));
+      <pre class="mono" tabindex="0"><code>update(alice, taskId, 0L).andExpect(status().isOk()).andExpect(jsonPath(&quot;$.data.version&quot;).value(1));
 // A second client still holding version 0 must not overwrite the first client&#x27;s change.
 update(alice, taskId, 0L).andExpect(status().isConflict());</code></pre>
     </div>

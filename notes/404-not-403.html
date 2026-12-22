@@ -33,7 +33,7 @@
     <p>So the check isn't a separate step. The only way to load a task is a query that already contains "and it belongs to you":</p>
     <div class="terminal slim">
       <div class="term-bar"><span></span><span></span><span></span><em class="mono">TaskRepository.java</em></div>
-      <pre class="mono"><code>@Query(&quot;&quot;&quot;
+      <pre class="mono" tabindex="0"><code>@Query(&quot;&quot;&quot;
         select t from Task t left join t.assignee a
         where t.id = :id and (t.project.owner.id = :userId or a.id = :userId)
         &quot;&quot;&quot;)
@@ -53,7 +53,7 @@ Optional&lt;Task&gt; findVisibleById(@Param(&quot;id&quot;) UUID id, @Param(&quo
     <p>A rule like this is easy to break later, so there's a test for it. It checks GET, PUT and DELETE on another user's task, and compares the result with a random ID that never existed:</p>
     <div class="terminal slim">
       <div class="term-bar"><span></span><span></span><span></span><em class="mono">ApiIntegrationTests.java</em></div>
-      <pre class="mono"><code>mvc.perform(get(&quot;/api/tasks/&quot; + taskId).header(&quot;Authorization&quot;, bearer(bob)))
+      <pre class="mono" tabindex="0"><code>mvc.perform(get(&quot;/api/tasks/&quot; + taskId).header(&quot;Authorization&quot;, bearer(bob)))
         .andExpect(status().isNotFound());
 // ... PUT and DELETE get the same 404 ...
 

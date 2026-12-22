@@ -141,15 +141,6 @@
     const hop = a && document.querySelector(a.getAttribute('href'));
     if (hop && !hop.classList.contains('open')) hop.querySelector('.hop-more')?.click();
   });
-  // ---------- availability: from the start date on, say "can join immediately" ----------
-  const avail = $('.avail[data-from]');
-  if (avail && new Date() >= new Date(avail.dataset.from + 'T00:00:00')) {
-    avail.querySelector('.avail-text').textContent = 'Open to work · in Bangkok · can join immediately';
-    $('.notice[data-until]')?.remove();
-    const json = $('#avail-json');
-    if (json) json.textContent = '"immediately, in Bangkok"';
-    document.querySelectorAll('[data-avail]').forEach((el) => { el.textContent = 'Can join immediately, in Bangkok'; });
-  }
 })();
 
 // Section links scroll the page without adding "#section" to the address, so the URL stays clean.

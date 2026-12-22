@@ -47,7 +47,7 @@
 
     <h2>The problem it solves</h2>
     <p>Most teams already handle these problems, with a ticket in a general tool, an engineer searching logs and a fix agreed in chat. That works until something goes wrong and nobody can say who decided what.</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways">
       <table>
         <thead><tr><th></th><th>The usual way, by hand</th><th>With OpsFlow</th></tr></thead>
         <tbody>
@@ -91,7 +91,7 @@
     </div>
 
     <h2>The guarantees, and how each is proven</h2>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways">
       <table>
         <thead><tr><th>Guarantee</th><th>How</th><th>Proven by</th></tr></thead>
         <tbody>
@@ -108,7 +108,7 @@
     <h2>The AI step: retrieval, then a recommendation</h2>
     <p>The request text is turned into a vector by an embedding model, and pgvector returns the closest runbooks. Their text goes into the prompt with the request and the evidence, and a language model recommends one action. This is retrieval-augmented generation (RAG). Both models run locally, so there is no API key and nothing leaves the machine.</p>
     <p>I measured it on a labelled set: 30 questions with the runbook that should come back, and 16 requests with the action that should be recommended, written the way a customer writes.</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways">
       <table>
         <thead><tr><th></th><th>No model (word hashing, keyword rules)</th><th>Embedding model and language model</th></tr></thead>
         <tbody>

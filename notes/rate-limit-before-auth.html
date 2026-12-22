@@ -30,7 +30,7 @@
     <p>If rate limiting happens <em>after</em> authentication, someone hammering the login endpoint makes the server run BCrypt on every single attempt before anything says no. The protection arrives after the expensive part. So the rule I follow: <strong>reject cheaply first</strong>. A request that's going to be refused anyway shouldn't reach the password hasher or the database.</p>
     <div class="terminal slim">
       <div class="term-bar"><span></span><span></span><span></span><em class="mono">SecurityConfig.java</em></div>
-      <pre class="mono"><code>// Cheapest checks first: tag the request, then rate limit, then authenticate.
+      <pre class="mono" tabindex="0"><code>// Cheapest checks first: tag the request, then rate limit, then authenticate.
 if (rateLimitEnabled) {
     http.addFilterBefore(new RateLimitFilter(rateLimitCapacity, rateLimitRefillPerSecond), JwtAuthenticationFilter.class);
     http.addFilterBefore(new RequestIdFilter(), RateLimitFilter.class);
@@ -42,7 +42,7 @@ if (rateLimitEnabled) {
     <p>Each client IP gets a bucket of tokens (20 by default) that refills at a steady rate (5 per second). Every request takes one. That allows short bursts, like a page loading several things at once, but not a sustained flood. When the bucket is empty the answer is <strong>429 Too Many Requests</strong> with a <code>Retry-After</code> header, so a well-behaved client knows exactly how long to wait instead of retrying in a tight loop.</p>
     <div class="terminal slim">
       <div class="term-bar"><span></span><span></span><span></span><em class="mono">RateLimitFilter.java</em></div>
-      <pre class="mono"><code>synchronized (bucket) {
+      <pre class="mono" tabindex="0"><code>synchronized (bucket) {
     bucket.refill(capacity, refillPerSecond);
     allowed = bucket.tokens &gt;= 1;
     if (allowed) {

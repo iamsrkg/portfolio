@@ -607,7 +607,7 @@ main, .footer { position: relative; z-index: 1; }
 
 /* Live API: database failure switch */
 .pg-chaos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 16px; border-bottom: 1px solid var(--con-line); background: var(--con-bar); }
-.pg-chaos .pg-cap { margin: 0; }
+.pg-chaos .pg-cap { margin: 0; color: #8a95a3; }
 .pg-chaos button { font: 600 12.5px var(--mono); padding: 4px 11px; border-radius: 999px; border: 1px solid #25303c; background: transparent; color: #aab6c2; cursor: pointer; }
 .pg-chaos button[aria-pressed="true"][data-db="healthy"] { border-color: #3ddc97; color: #3ddc97; }
 .pg-chaos button[aria-pressed="true"][data-db="slow"] { border-color: #f5c26b; color: #f5c26b; }
@@ -931,3 +931,7 @@ main, .footer { position: relative; z-index: 1; }
 }
 #proj-opsflow, #proj-task-api, #skills { content-visibility: auto; contain-intrinsic-size: auto 1400px; }
 @media (max-width: 720px) { .cs-diagram .case-arch-cap::after { content: " · swipe sideways"; } }
+
+/* Status codes on the scenario buttons: a shade darker in the light theme, so 11px text passes 4.5:1 */
+:root[data-theme="light"] .st.s2 { color: #04603b; } :root[data-theme="light"] .st.s4 { color: #6b4500; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .st.s2 { color: #04603b; } :root:not([data-theme="dark"]) .st.s4 { color: #6b4500; } }
