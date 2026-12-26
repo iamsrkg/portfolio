@@ -207,7 +207,7 @@
             </ul>
             <p class="brief-cap mono">Own products</p>
             <ul>
-              <li><a href="#case-stealth"><b>Nov 2026 – now</b> · SeamTrip</a><span>Door-to-door trip planner for 17 Asian countries, 39 languages: Java 21, Spring Boot 4, PostgreSQL, Next.js, an MCP server</span></li>
+              <li><a href="#case-stealth"><b>Now</b> · SeamTrip</a><span>Door-to-door trip planner for 17 Asian countries, 39 languages: Java 21, Spring Boot 4, PostgreSQL, Next.js, an MCP server</span></li>
               <li><a href="#proj-jodoyatra"><b>Live</b> · JodoYatra</a><span>Train + bus journey planner for India, in 38 languages</span></li>
             </ul>
             <p class="brief-cap mono">Open source</p>
@@ -243,7 +243,7 @@
               <h2 class="sec-title" id="jy-title"><a href="https://jodoyatra.in" target="_blank" rel="noopener">JodoYatra</a></h2>
               <span class="badge-live"><span class="dot" aria-hidden="true"></span>Live · free · no login</span>
             </div>
-            <p class="flagship-tag">A train and bus journey planner for all of India that finds every way there, even with no direct train.</p>
+            <p class="flagship-tag">A train and bus journey planner for all of India that finds other ways there, even with no direct train.</p>
             <dl class="pbr">
               <dt>The problem</dt>
               <dd>In small Indian towns there is often no direct train, or no confirmed seat, and the booking sites stop there.</dd>
@@ -504,7 +504,7 @@
 
           <article class="case case-solo" id="case-stealth" data-reveal>
             <div>
-              <p class="case-meta mono">Nov 2026 – now · own product · <a href="https://seamtrip.com" target="_blank" rel="noopener">seamtrip.com ↗</a></p>
+              <p class="case-meta mono">Now · own product · <a href="https://seamtrip.com" target="_blank" rel="noopener">seamtrip.com ↗</a></p>
               <h3>SeamTrip: whole trips across Asia, door to door</h3>
               <p class="org">Sole engineer, end to end · Bangkok</p>
               <dl>
@@ -515,7 +515,7 @@
                   <li><b>Many languages,</b> including right-to-left ones.</li>
                   <li><b>Releases:</b> every change goes to a pre-production stage and through release checks (1,000+ end-to-end tests, an SEO crawl) before it goes live.</li>
                   <li><b>AI:</b> a remote MCP server (<code>com.seamtrip/mcp</code> in the official MCP Registry) so Claude can plan trips with SeamTrip data; a Claude plugin on <a href="https://github.com/Seamtrip/seamtrip-plugins" target="_blank" rel="noopener">GitHub</a>.</li>
-                  <li><b>Scope:</b> 17 countries, 39 languages including right-to-left; every bus, train and ferry from operator timetables, connection checks, then booking with partners.</li>
+                  <li><b>Scope:</b> 17 countries, 39 languages including right-to-left; typical times for buses, trains and ferries (from official published timetables where they exist, otherwise estimates), connection checks, then booking on partner sites.</li>
                 </ul></dd>
               </dl>
               <p class="note">The code is private; I'm happy to walk through the architecture and the trade-offs in an interview.</p>
@@ -540,7 +540,7 @@
                   <li><b>Mentoring:</b> I helped junior team members with automation.</li>
                 </ul></dd>
                 <dt>What changed</dt>
-                <dd class="result"><b>75% less manual effort</b><b>40,000+ users</b><b>~100,000 sites</b></dd>
+                <dd class="result"><b>~75% less manual effort</b><b>40,000+ users</b><b>~100,000 sites</b></dd>
               </dl>
             </div>
             <div class="example">
@@ -660,7 +660,7 @@ $report | <span class="c-p">Export-Csv</span> ownerless-teams.csv -NoTypeInforma
                   <li><b>REST APIs on PostgreSQL:</b> worked on slow endpoints with query and index tuning and <b>Redis</b> caching.</li>
                   <li><b>Uploads to Amazon S3</b>, with processing moved off the request path to consumers through <b>event-driven messaging</b>.</li>
                   <li><b>Spring Security with JWT</b> and role-based access on the endpoints.</li>
-                  <li><b>Code reviews</b> in Azure DevOps for the team, and mentoring junior developers.</li>
+                  <li><b>Code reviews</b> in Azure DevOps for the team.</li>
                 </ul></dd>
                 <dt>What changed</dt>
                 <dd class="result"><b>10,000+ concurrent users (client figure)</b><b>uploads off the request path</b></dd>
@@ -1192,7 +1192,7 @@ users: alice / alice123 · bob / bob123 · admin / admin123</pre>
             <p>I'm Sudheer. I started at Accenture in 2021 writing Spring Boot services, in a team, for a client platform serving 10,000+ people online at once (the client's figure). That's where I learned most of what's on this page: events for the slow work, Redis and indexes for the slow queries, Docker images that ran on Azure AKS.</p>
             <p>From March 2024 to October 2026, as an Infra Managed Service Analyst, I ran an enterprise Microsoft 365 platform of 40,000+ users: deciding with the client which features went live, testing them with the business, planning rollouts with the security team, and writing Graph API automation when the client asked. I also rebuilt an internal client management platform for a CA firm as the sole engineer, in NestJS and TypeScript. Being the only engineer taught me a lot: I owned everything from the database to the deploy.</p>
             <p>In October 2026 I built <a href="#proj-opsflow">OpsFlow AI</a> in the open, to put the pieces on this page into one system anyone can read and run: a workflow with a state machine, events through a transactional outbox to Kafka, PostgreSQL with pgvector, Redis, and an AI step that can only recommend. It has 50 tests against the real services, a load test, and Kubernetes manifests that CI checks by killing pods.</p>
-            <p>Since November 2026 I've been building <a href="https://seamtrip.com" target="_blank" rel="noopener">SeamTrip</a>, a door-to-door trip planner for Asia, end to end: Java 21 and Spring Boot 4 on PostgreSQL, Next.js on Cloudflare, many languages including right-to-left ones, and a pre-production stage with release checks before anything goes live.</p>
+            <p>Now I'm building <a href="https://seamtrip.com" target="_blank" rel="noopener">SeamTrip</a>, a door-to-door trip planner for Asia, end to end: Java 21 and Spring Boot 4 on PostgreSQL, Next.js on Cloudflare, many languages including right-to-left ones, and a pre-production stage with release checks before anything goes live.</p>
             <p>The parts I enjoy most are the ones users never see: why a query is slow, who's allowed to see which row, what happens when two people save the same thing at once. I pick up new stacks quickly, and I use Claude Code every day, but I read and test everything before it ships.</p>
             <p>I'm looking for a Java backend role, or a backend or full-stack one, in Bangkok or remote. I'm based in Bangkok and available now. I speak English fluently and Hindi natively. My Thai is basic, and I'm learning it daily.</p>
           </div>

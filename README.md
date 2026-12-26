@@ -78,3 +78,7 @@ GitHub Pages serves the site from the root of the `main` branch, so every push t
 
 Sudheer Kumar Gupta, backend engineer in Bangkok.
 [Portfolio](https://iamsrkg.github.io/portfolio/) · [GitHub](https://github.com/iamsrkg) · [LinkedIn](https://www.linkedin.com/in/iamsrkg) · resume on request through the [form on the portfolio](https://iamsrkg.github.io/portfolio/#resume-form)
+
+## License
+
+The code is under the MIT License (see `LICENSE`). The fonts in `fonts/` keep their own SIL Open Font License 1.1, and the screenshots in `img/` and `og.png` are not covered by the MIT License.

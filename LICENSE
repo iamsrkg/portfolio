@@ -19,3 +19,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+The MIT License above covers the code in this repository. It does not cover:
+
+- fonts/: Inter (Copyright The Inter Project Authors) and JetBrains Mono
+  (Copyright The JetBrains Mono Project Authors), each under the SIL Open
+  Font License 1.1 (https://openfontlicense.org).
+- img/ and og.png: screenshots of my own products and pages; all rights reserved.
